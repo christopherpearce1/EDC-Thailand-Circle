@@ -13,15 +13,14 @@ for (let i = 0; i < names.length; i += 20) {
   const res = await ai.messages.create({
     model: process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5", max_tokens: 6000,
     system: "You tag DJs/acts on the EDC Thailand 2026 lineup (Phuket). Some are Thai local DJs. If unsure who an act is, give your best guess with low confidence (<0.5). Vibe blurbs: one punchy line, no hype clichés. Thai blurb must be natural Thai; never translate artist names.",
-    tools: [{ name: "answer", description: "Tags per artist", input_schema: { type: "object", properties: { artists: { type: "array", items: { type: "object", properties: {
+    output_config: { format: { type: "json_schema", schema: { type: "object", additionalProperties: false, properties: { artists: { type: "array", items: { type: "object", additionalProperties: false, properties: {
       name: { type: "string" }, genre_tags: { type: "array", items: { type: "string", enum: GENRES } }, subgenre: { type: "string" },
-      energy: { type: "integer", minimum: 1, maximum: 5 }, bpm_range: { type: "string", description: "e.g. 124-128" },
+      energy: { type: "integer", description: "1-5" }, bpm_range: { type: "string", description: "e.g. 124-128" },
       vibe_blurb_en: { type: "string" }, vibe_blurb_th: { type: "string" }, confidence: { type: "number" } },
-      required: ["name", "genre_tags", "subgenre", "energy", "bpm_range", "vibe_blurb_en", "vibe_blurb_th", "confidence"] } } }, required: ["artists"] } }],
-    tool_choice: { type: "tool", name: "answer" },
+      required: ["name", "genre_tags", "subgenre", "energy", "bpm_range", "vibe_blurb_en", "vibe_blurb_th", "confidence"] } } }, required: ["artists"] } } },
     messages: [{ role: "user", content: `Tag these acts (use the exact names given):\n${batch.join("\n")}` }],
   });
-  const out = res.content.find((b) => b.type === "tool_use").input.artists;
+  const out = JSON.parse(res.content.find((b) => b.type === "text").text).artists;
   for (const a of out) {
     if (!batch.includes(a.name)) { console.warn("unexpected name", a.name); continue; }
     const r = await sb.from("artists").update({ ...a, updated_at: new Date().toISOString() }).eq("name", a.name);

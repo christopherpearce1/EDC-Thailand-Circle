@@ -22,16 +22,29 @@ export async function aiJson<T>(opts: {
   try {
     const res = await client.messages.create({
       model: MODEL, max_tokens: opts.maxTokens ?? 4000, system: opts.system,
-      tools: [{ name: "answer", description: "Return the answer", input_schema: opts.schema as Anthropic.Tool.InputSchema }],
-      tool_choice: { type: "tool", name: "answer" },
+      output_config: { format: { type: "json_schema", schema: strict(opts.schema) } },
       messages: [{ role: "user", content: opts.prompt }],
     }, { timeout: opts.timeoutMs ?? 60_000, maxRetries: 1 });
     usage = res.usage;
-    const block = res.content.find((b) => b.type === "tool_use");
-    if (!block || block.type !== "tool_use") throw new Error("No structured output");
+    const block = res.content.find((b) => b.type === "text");
+    if (!block || block.type !== "text") throw new Error("No structured output");
+    const out = JSON.parse(block.text) as T;
     ok = true;
-    return block.input as T;
+    return out;
   } finally {
     await db().from("ai_usage").insert({ circle_id: opts.circleId ?? null, route: opts.route, input_tokens: usage.input_tokens ?? null, output_tokens: usage.output_tokens ?? null, ok });
   }
+}
+
+/** Structured outputs need additionalProperties:false on every object. */
+export function strict(schema: Record<string, unknown>): Record<string, unknown> {
+  const walk = (n: unknown): unknown => {
+    if (Array.isArray(n)) return n.map(walk);
+    if (!n || typeof n !== "object") return n;
+    const o: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(n)) if (k !== "minimum" && k !== "maximum") o[k] = walk(v);
+    if (o.type === "object") o.additionalProperties = false;
+    return o;
+  };
+  return walk(schema) as Record<string, unknown>;
 }

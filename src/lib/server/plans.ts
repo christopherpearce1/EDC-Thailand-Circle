@@ -151,7 +151,7 @@ ${walkLines.join("\n")}`;
   let prompt = base;
   for (let attempt = 0; attempt < 3; attempt++) {
     const r = await aiJson<{ items: { type: string; set_id?: string; from?: string; to?: string; start: string; end: string; reason?: string }[]; explanation_en: string; explanation_th: string }>({
-      route: "plan", circleId, system: "You are a festival route planner. Reply only through the answer tool.", prompt, schema: ITEM_SCHEMA, maxTokens: 4000, timeoutMs: 55_000,
+      route: "plan", circleId, system: "You are a festival route planner. Reply with JSON only.", prompt, schema: ITEM_SCHEMA, maxTokens: 4000, timeoutMs: 55_000,
     });
     const items: PlanItem[] = r.items.map((i) => {
       const a = parseHHMM(day, i.start), b = parseHHMM(day, i.end);

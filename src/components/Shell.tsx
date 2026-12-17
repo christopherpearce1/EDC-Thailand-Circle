@@ -1,0 +1,80 @@
+"use client";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect } from "react";
+import { getToken } from "@/lib/client";
+import { useAudio, useLocale, useMe, useT } from "./ctx";
+import type { Dict } from "@/i18n/dict";
+
+const NAV: { href: string; key: keyof Dict; icon: string }[] = [
+  { href: "lineup", key: "lineup", icon: "☰" },
+  { href: "swipe", key: "swipe", icon: "⇆" },
+  { href: "plans", key: "plans", icon: "◆" },
+  { href: "group", key: "group", icon: "◎" },
+  { href: "pdf", key: "pdf", icon: "⤓" },
+];
+
+export function Shell({ children, banner = true }: { children: React.ReactNode; banner?: boolean }) {
+  const l = useLocale(); const t = useT(); const path = usePathname(); const { data } = useMe();
+  const { playing, track, stop } = useAudio();
+  const router = useRouter();
+  useEffect(() => { if (!getToken()) router.replace(`/${l}`); }, [l, router]);
+  const other = l === "en" ? "th" : "en";
+  const switchPath = path.replace(/^\/(en|th)/, `/${other}`) + (typeof window !== "undefined" ? location.search : "");
+  return (
+    <div className="mx-auto max-w-3xl safe-b">
+      <header className="sticky top-0 z-30 bg-bg/90 backdrop-blur border-b border-line px-4 pt-[env(safe-area-inset-top)]">
+        <div className="flex items-center justify-between h-14 gap-2">
+          <Link href={`/${l}/lineup`} className="font-extrabold text-lg tracking-tight"><span className="text-yellow">EDC</span> <span className="neon">Circle</span></Link>
+          <div className="text-xs text-muted truncate flex-1 text-center">{data?.circle.name}</div>
+          <div className="flex items-center gap-1">
+            {data?.me.is_admin && <Link href={`/${l}/admin`} className="chip">{t("admin")}</Link>}
+            <Link href={`/${l}/settings`} className="chip" aria-label="settings">⚙</Link>
+            <a href={switchPath} className="chip font-bold">{other.toUpperCase()}</a>
+          </div>
+        </div>
+        {banner && <Link href={`/${l}/pdf`} className="block text-center text-xs font-semibold bg-yellow text-bg rounded-lg py-1.5 mb-2">📵 {t("noSignal")}</Link>}
+      </header>
+      <main className="px-3 pt-3">{children}</main>
+      {playing && (
+        <div className="fixed left-0 right-0 bottom-[calc(env(safe-area-inset-bottom)+4rem)] z-40 mx-auto max-w-3xl px-3">
+          <button onClick={stop} className="w-full flex items-center gap-2 bg-purple rounded-xl px-3 py-2 text-sm text-left">
+            <span>⏸</span><span className="truncate"><b>{playing}</b> · {track}</span>
+          </button>
+        </div>
+      )}
+      <nav className="fixed bottom-0 left-0 right-0 z-40 bg-panel border-t border-line nav-safe">
+        <div className="mx-auto max-w-3xl grid grid-cols-5">
+          {NAV.map((n) => {
+            const active = path.includes(`/${n.href}`);
+            return (
+              <Link key={n.href} href={`/${l}/${n.href}`} className={`tap flex flex-col items-center justify-center py-2 text-xs ${active ? "text-yellow" : "text-muted"}`}>
+                <span className="text-lg leading-none">{n.icon}</span><span>{t(n.key)}</span>
+              </Link>
+            );
+          })}
+        </div>
+      </nav>
+    </div>
+  );
+}
+
+export function Avatar({ name, color, ring, size = 24 }: { name: string; color: string; ring?: boolean; size?: number }) {
+  return (
+    <span title={name} className={`inline-flex items-center justify-center rounded-full font-bold text-bg shrink-0 ${ring ? "ring-2 ring-gold" : "ring-2 ring-bg"}`}
+      style={{ background: color, width: size, height: size, fontSize: size * 0.45 }}>
+      {name.slice(0, 1).toUpperCase()}
+    </span>
+  );
+}
+
+export function DayTabs({ day, onChange }: { day: string; onChange: (d: "fri" | "sat" | "sun") => void }) {
+  const t = useT();
+  return (
+    <div className="grid grid-cols-3 gap-2 mb-3">
+      {(["fri", "sat", "sun"] as const).map((d) => (
+        <button key={d} onClick={() => onChange(d)} className={`btn ${d === day ? "btn-primary" : "btn-ghost"}`}>{t(d)}</button>
+      ))}
+    </div>
+  );
+}
