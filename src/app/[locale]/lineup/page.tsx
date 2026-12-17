@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import { Shell, Avatar, DayTabs } from "@/components/Shell";
+import { Icon } from "@/components/Icon";
 import { useAudio, useLocale, useMe, useT } from "@/components/ctx";
 import { usePoll } from "@/lib/client";
 import { useDay } from "@/lib/useDay";
@@ -57,7 +58,7 @@ export default function Lineup() {
             <li key={s.id} className={`flex items-center gap-3 bg-panel rounded-2xl p-2 border ${lvl === "must_see" ? "border-gold" : "border-line"}`}>
               <button onClick={() => audio.play(s.artist)} className={`relative tap rounded-xl overflow-hidden shrink-0 w-14 h-14 bg-panel2 flex items-center justify-center ${audio.playing === s.artist ? "ring-2 ring-purple" : ""}`} aria-label="play">
                 {a?.cover_url && <img src={a.cover_url} alt="" onError={(e) => { e.currentTarget.style.display = "none"; }} className="absolute inset-0 w-full h-full object-cover opacity-70" />}
-                <span className="relative text-xl font-bold drop-shadow">{audio.loading === s.artist ? "…" : audio.playing === s.artist && !audio.paused ? "❚❚" : "▶"}</span>
+                <span className="relative w-9 h-9 rounded-full bg-black/55 flex items-center justify-center"><Icon name={audio.loading === s.artist ? "spinner" : audio.playing === s.artist && !audio.paused ? "pause" : "play"} size={20} /></span>
               </button>
               <div className="flex-1 min-w-0">
                 <div className="font-extrabold truncate">{s.artist}</div>
@@ -70,8 +71,8 @@ export default function Lineup() {
                 </div>
                 {pending[s.id] > 0 && <div className="text-[11px] text-heart">{t("notSaved")}</div>}
               </div>
-              <button onClick={() => write(s, lvl ? null : "like")} className={`tap text-2xl ${lvl ? "text-heart" : "text-muted"}`} aria-label="like">{lvl ? "♥" : "♡"}</button>
-              <button onClick={() => star(s)} className={`tap text-2xl ${lvl === "must_see" ? "text-gold" : "text-muted"}`} aria-label="must-see">{lvl === "must_see" ? "★" : "☆"}</button>
+              <button onClick={() => write(s, lvl ? null : "like")} className={`tap flex items-center justify-center ${lvl ? "text-heart" : "text-muted"}`} aria-label="like"><Icon name={lvl ? "heartFill" : "heart"} size={26} /></button>
+              <button onClick={() => star(s)} className={`tap flex items-center justify-center ${lvl === "must_see" ? "text-gold" : "text-muted"}`} aria-label="must-see"><Icon name={lvl === "must_see" ? "starFill" : "star"} size={26} /></button>
             </li>
           );
         })}

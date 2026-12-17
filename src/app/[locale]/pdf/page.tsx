@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Shell } from "@/components/Shell";
+import { Icon } from "@/components/Icon";
 import { useLocale, useMe, useT } from "@/components/ctx";
 import { getToken, usePoll } from "@/lib/client";
 import type { PlansData } from "@/lib/planView";
@@ -42,9 +43,9 @@ export default function Pdf() {
         {(["dark", "light"] as const).map((th) => <button key={th} onClick={() => setTheme(th)} className={`btn flex-1 ${theme === th ? "btn-primary" : "btn-ghost"}`}>{t(th)}</button>)}
       </div>
       <div className="grid gap-3">
-        <button onClick={() => download("all")} disabled={!!busy} className="btn btn-yellow text-lg !min-h-16">{busy === "all" ? "…" : `⤓ ${t("downloadAll")}`}</button>
+        <button onClick={() => download("all")} disabled={!!busy} className="btn btn-yellow text-lg !min-h-16">{busy === "all" ? <Icon name="spinner" /> : <><Icon name="download" />{t("downloadAll")}</>}</button>
         {(["fri", "sat", "sun"] as const).map((d) => (
-          <button key={d} onClick={() => download(d)} disabled={!!busy} className="btn btn-ghost">{busy === d ? "…" : `⤓ ${t("downloadDay", { day: t(d) })}`}</button>
+          <button key={d} onClick={() => download(d)} disabled={!!busy} className="btn btn-ghost">{busy === d ? <Icon name="spinner" /> : <><Icon name="download" />{t("downloadDay", { day: t(d) })}</>}</button>
         ))}
       </div>
       {err && <p className="text-heart mt-3">{err}</p>}

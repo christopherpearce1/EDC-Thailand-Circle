@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Shell, DayTabs } from "@/components/Shell";
+import { Icon } from "@/components/Icon";
 import { useAudio, useLocale, useMe, useT } from "@/components/ctx";
 import { usePoll } from "@/lib/client";
 import { useDay } from "@/lib/useDay";
@@ -48,7 +49,7 @@ export default function Swipe() {
       <DayTabs day={day} onChange={setDay} />
       <div className="flex items-center justify-between mb-2">
         <span className="text-muted text-sm">{Math.min(idx + 1, deck.length)} / {deck.length}</span>
-        <button onClick={() => { const m = !audio.muted; audio.setMuted(m); if (!m && card) { setStarted(true); audio.play(card.artist); } }} className="chip !py-2 !px-3 text-sm">{audio.muted ? `🔇 ${t("soundOff")}` : `🔊 ${t("soundOn")}`}</button>
+        <button onClick={() => { const m = !audio.muted; audio.setMuted(m); if (!m && card) { setStarted(true); audio.play(card.artist); } }} className="chip !py-2 !px-3 text-sm"><span className="inline-flex items-center gap-1.5"><Icon name={audio.muted ? "mute" : "sound"} size={18} />{audio.muted ? t("soundOff") : t("soundOn")}</span></button>
       </div>
       {card ? (
         <div className="select-none touch-none"
@@ -72,7 +73,7 @@ export default function Swipe() {
               <div className="absolute inset-0 bg-gradient-to-t from-panel to-transparent" />
               <div className="absolute inset-0 flex items-center justify-center">
                 <span className="w-20 h-20 rounded-full bg-black/55 backdrop-blur flex items-center justify-center text-4xl font-bold border-2 border-white/80">
-                  {audio.loading === card.artist ? "…" : playingThis ? "❚❚" : "▶"}
+                  <Icon name={audio.loading === card.artist ? "spinner" : playingThis ? "pause" : "play"} size={40} />
                 </span>
               </div>
               {!started && !audio.muted && (
@@ -83,7 +84,7 @@ export default function Swipe() {
               <h2 className="text-3xl font-extrabold leading-tight break-words">{card.artist}</h2>
               <p className="text-muted">{hhmm(card.start_at)}–{hhmm(card.end_at)} · {stages.get(card.stage_id)}</p>
               <div className="flex flex-wrap gap-1 my-2">{(a?.genre_tags ?? []).map((g) => <span key={g} className="chip">{g}</span>)}{a?.energy ? <span className="chip">⚡{a.energy}/5</span> : null}
-                {mine.get(card.id) && <span className="chip !text-heart">{mine.get(card.id) === "must_see" ? "★" : "♥"}</span>}</div>
+                {mine.get(card.id) && <span className="chip !text-heart"><Icon name={mine.get(card.id) === "must_see" ? "starFill" : "heartFill"} size={14} /></span>}</div>
               {(a?.confidence ?? 0) >= 0.4 && <p className="text-sm">{l === "th" ? a?.vibe_blurb_th : a?.vibe_blurb_en}</p>}
               <p className="text-xs text-muted mt-2 truncate">{audio.playing === card.artist ? (audio.loading === card.artist ? "…" : audio.track ? `♪ ${audio.track}` : t("noPreview")) : t("tapToPlay")}</p>
             </div>
@@ -91,9 +92,9 @@ export default function Swipe() {
           <div className="h-20" />
           <div className="fixed left-0 right-0 z-30 bottom-[calc(env(safe-area-inset-bottom)+4rem)] bg-bg/95 backdrop-blur border-t border-line">
             <div className="mx-auto max-w-3xl grid grid-cols-3 gap-2 p-2">
-              <button className="btn btn-ghost whitespace-nowrap text-sm" onClick={() => act("skip")}>✕ {t("skip")}</button>
-              <button className="btn btn-ghost whitespace-nowrap text-sm text-gold" onClick={() => act("must")}>★ {t("mustSee")}</button>
-              <button className="btn btn-primary whitespace-nowrap text-sm" onClick={() => act("like")}>♥ {t("like")}</button>
+              <button className="btn btn-ghost whitespace-nowrap text-sm" onClick={() => act("skip")}><Icon name="close" size={18} />{t("skip")}</button>
+              <button className="btn btn-ghost whitespace-nowrap text-sm text-gold" onClick={() => act("must")}><Icon name="starFill" size={18} />{t("mustSee")}</button>
+              <button className="btn btn-primary whitespace-nowrap text-sm" onClick={() => act("like")}><Icon name="heartFill" size={18} />{t("like")}</button>
             </div>
           </div>
         </div>

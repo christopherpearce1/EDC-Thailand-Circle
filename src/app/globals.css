@@ -13,7 +13,13 @@
   --font-sans: var(--font-rubik), var(--font-thai), system-ui, sans-serif;
 }
 
-html, body { background: #07050d; color: #f4f1ff; }
+html { color-scheme: dark; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html, body { background: #07050d; color: #f4f1ff; overscroll-behavior-y: none; }
+button, a, select, input, label { touch-action: manipulation; }
+button:active, a:active { opacity: .85; }
+button:disabled { opacity: .6; }
+select { -webkit-appearance: none; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23a59cc0' stroke-width='2' fill='none'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 32px; }
+input[type=checkbox] { accent-color: #7b2cff; padding: 0; }
 body { font-family: var(--font-rubik), var(--font-thai), system-ui, sans-serif; line-height: 1.5; -webkit-tap-highlight-color: transparent; }
 :lang(th) body, :lang(th) * { line-height: 1.7; }
 .tap { min-height: 48px; min-width: 48px; }

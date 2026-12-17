@@ -5,13 +5,14 @@ import { useEffect } from "react";
 import { getToken } from "@/lib/client";
 import { useAudio, useLocale, useMe, useT } from "./ctx";
 import type { Dict } from "@/i18n/dict";
+import { Icon } from "./Icon";
 
 const NAV: { href: string; key: keyof Dict; icon: string }[] = [
-  { href: "lineup", key: "lineup", icon: "☰" },
-  { href: "swipe", key: "swipe", icon: "⇆" },
-  { href: "plans", key: "plans", icon: "◆" },
-  { href: "group", key: "group", icon: "◎" },
-  { href: "pdf", key: "pdf", icon: "⤓" },
+  { href: "lineup", key: "lineup", icon: "list" },
+  { href: "swipe", key: "swipe", icon: "swipe" },
+  { href: "plans", key: "plans", icon: "plans" },
+  { href: "group", key: "group", icon: "group" },
+  { href: "pdf", key: "pdf", icon: "download" },
 ];
 
 export function Shell({ children, banner = true, player = true }: { children: React.ReactNode; banner?: boolean; player?: boolean }) {
@@ -29,21 +30,21 @@ export function Shell({ children, banner = true, player = true }: { children: Re
           <div className="text-xs text-muted truncate flex-1 min-w-0 text-center">{data?.circle.name}</div>
           <div className="flex items-center gap-1 shrink-0">
             {data?.me.is_admin && <Link href={`/${l}/admin`} className="chip">{t("admin")}</Link>}
-            <Link href={`/${l}/settings`} className="chip" aria-label="settings">⚙</Link>
+            <Link href={`/${l}/settings`} className="chip !p-1.5 inline-flex" aria-label="settings"><Icon name="gear" size={18} /></Link>
             <a href={switchPath} className="chip font-bold">{other.toUpperCase()}</a>
           </div>
         </div>
-        {banner && <Link href={`/${l}/pdf`} className="block text-center text-xs font-semibold bg-yellow text-bg rounded-lg py-1.5 px-2 mb-2 leading-snug">📵 {t("noSignal")}</Link>}
+        {banner && <Link href={`/${l}/pdf`} className="block text-center text-xs font-semibold bg-yellow text-bg rounded-lg py-1.5 px-2 mb-2 leading-snug">📵 {t("noSignalShort")} ›</Link>}
       </header>
       <main className="px-3 pt-3">{children}</main>
       {playing && player && (
         <div className="fixed left-0 right-0 bottom-[calc(env(safe-area-inset-bottom)+4rem)] z-40 mx-auto max-w-3xl px-3 pb-1">
           <div className="flex items-center gap-2 bg-purple rounded-2xl pl-1 pr-2 py-1 shadow-lg shadow-purple/40">
             <button onClick={toggle} className="tap w-12 h-12 rounded-full bg-white text-bg text-xl font-bold flex items-center justify-center" aria-label={paused ? "play" : "pause"}>
-              {loading === playing ? "…" : paused ? "▶" : "❚❚"}
+              <Icon name={loading === playing ? "spinner" : paused ? "play" : "pause"} size={24} />
             </button>
             <button onClick={toggle} className="flex-1 min-w-0 text-left text-sm"><b className="block truncate">{playing}</b><span className="block truncate text-xs opacity-80">{track ?? (loading ? "Loading…" : "No preview found")}</span></button>
-            <button onClick={stop} className="tap text-lg opacity-80" aria-label="close">✕</button>
+            <button onClick={stop} className="tap text-lg opacity-80" aria-label="close"><Icon name="close" size={20} /></button>
           </div>
         </div>
       )}
@@ -53,7 +54,7 @@ export function Shell({ children, banner = true, player = true }: { children: Re
             const active = path.includes(`/${n.href}`);
             return (
               <Link key={n.href} href={`/${l}/${n.href}`} className={`tap flex flex-col items-center justify-center py-2 text-xs ${active ? "text-yellow" : "text-muted"}`}>
-                <span className="text-lg leading-none">{n.icon}</span><span>{t(n.key)}</span>
+                <Icon name={n.icon} size={24} /><span className="mt-0.5">{t(n.key)}</span>
               </Link>
             );
           })}
