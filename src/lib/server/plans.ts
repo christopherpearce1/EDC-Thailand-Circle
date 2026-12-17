@@ -107,6 +107,8 @@ function buildProblem(kind: PlanKind, sets: SetRow[], prefs: PrefRow[], members:
 
 /* ---------- Claude builds, code validates ---------- */
 
+const STAGE_NAMES = "kinetic-field = Kinetic Field, circuit-grounds = Circuit Grounds, neon-garden = Neon Garden, stereobloom = Stereobloom, bionic-jungle = Bionic Jungle, boombox = Boombox Stage";
+
 const ITEM_SCHEMA = {
   type: "object",
   properties: {
@@ -141,7 +143,8 @@ Rules:
 - Exactly one break of ${PLANNER.BREAK_MIN}-${PLANNER.BREAK_MAX} minutes${brk ? `; use ${fmt(day, brk.start)}-${fmt(day, brk.end)} (the quietest window)` : " (already in the kept items)"}.
 - Stay within ${fmt(day, p.open)}-${fmt(day, p.close)}. Plan only from ${fmt(day, from)} onward.${keep.length ? `\n- Start your items with these kept items exactly:\n${keepLines.join("\n")}` : ""}
 - Prioritise must-sees. It's fine to cut a set short to catch another set's start.
-Explanation: 2-4 sentences naming the key trade-offs with artist and friend names, in English and Thai. Never translate artist or stage names.
+Explanation: 2-4 sentences for the friends, naming the key trade-offs with artist, stage and friend names, in English and Thai. Never translate artist or stage names. Don't mention scores, "interest" or set ids; say things like "3 of you liked it" or "Mia's must-see".
+Stage names: ${STAGE_NAMES}
 
 SETS (id | artist | stage | time | interest):
 ${lines.join("\n")}
@@ -149,9 +152,9 @@ ${lines.join("\n")}
 WALK MINUTES:
 ${walkLines.join("\n")}`;
   let prompt = base;
-  for (let attempt = 0; attempt < 3; attempt++) {
+  for (let attempt = 0; attempt < 2; attempt++) {
     const r = await aiJson<{ items: { type: string; set_id?: string; from?: string; to?: string; start: string; end: string; reason?: string }[]; explanation_en: string; explanation_th: string }>({
-      route: "plan", circleId, system: "You are a festival route planner. Reply with JSON only.", prompt, schema: ITEM_SCHEMA, maxTokens: 4000, timeoutMs: 55_000,
+      route: "plan", circleId, system: "You are a festival route planner. Reply with JSON only.", prompt, schema: ITEM_SCHEMA, maxTokens: 16000, timeoutMs: 120_000, effort: "medium",
     });
     const items: PlanItem[] = r.items.map((i) => {
       const a = parseHHMM(day, i.start), b = parseHHMM(day, i.end);
@@ -162,9 +165,25 @@ ${walkLines.join("\n")}`;
     items.sort((x, y) => itemStart(x) - itemStart(y));
     const errs = validatePlan(p, items, { frozenBefore: keep.length ? from : undefined });
     if (!errs.length) return { items, en: r.explanation_en, th: r.explanation_th };
+    console.warn(`claude plan ${day}/${kind} attempt ${attempt + 1} invalid:`, errs.slice(0, 5).map((e) => e.message).join("; "));
     prompt = `${base}\n\nYour previous answer:\n${JSON.stringify(r.items)}\n\nIt failed validation:\n${errs.map((e) => "- " + e.message).join("\n")}\nFix it and answer again.`;
   }
   return null;
+}
+
+/** Claude explains a plan the solver built (used when Claude's own plan scores lower). */
+async function explainPlan(circleId: string, day: Day, p: Problem, items: PlanItem[], sets: SetRow[]) {
+  const byId = new Map(sets.map((s) => [s.id, s]));
+  const ps = new Map(p.sets.map((s) => [s.id, s]));
+  const lines = items.map((i) => i.type === "set" ? `${fmt(day, i.arrive)}-${fmt(day, i.leave)} ${byId.get(i.setId)?.artist} @ ${i.stageId} (interest ${ps.get(i.setId)?.interest}${ps.get(i.setId)?.mustSeeBy?.length ? `, must-see for ${ps.get(i.setId)!.mustSeeBy!.join(", ")}` : ""})` : i.type === "walk" ? `${fmt(day, i.depart)} walk ${i.from} -> ${i.to}` : `${fmt(day, i.start)}-${fmt(day, i.end)} break`);
+  const skipped = p.sets.filter((s) => s.interest > 0 && !items.some((i) => i.type === "set" && i.setId === s.id)).sort((a, b) => b.interest - a.interest).slice(0, 6).map((s) => `${byId.get(s.id)?.artist} ${fmt(day, s.start)} (interest ${s.interest})`);
+  const r = await aiJson<{ explanation_en: string; explanation_th: string }>({
+    route: "explain", circleId, effort: "low", maxTokens: 3000, timeoutMs: 45_000,
+    system: `You explain festival plans to a group of friends. 2-4 sentences naming the key trade-offs with artist, stage and friend names. Thai version in natural Thai; never translate artist or stage names. Don't mention scores or "interest"; say how many friends liked a set instead (interest ≈ likes, a must-see counts 3). Stage names: ${STAGE_NAMES}`,
+    prompt: `Plan:\n${lines.join("\n")}\n\nSkipped sets people liked:\n${skipped.join("\n") || "none"}`,
+    schema: { type: "object", properties: { explanation_en: { type: "string" }, explanation_th: { type: "string" } }, required: ["explanation_en", "explanation_th"] },
+  });
+  return { en: r.explanation_en, th: r.explanation_th };
 }
 
 /* ---------- Deterministic text ---------- */
@@ -229,15 +248,18 @@ export async function recomputeDay(circleId: string, day: Day, opts: { now?: Dat
     if (aiEnabled()) {
       try {
         const c = await claudePlan(circleId, day, kind, label.en, p, sets, keep, cutoff);
-        if (c && scorePlan(p, c.items) >= dpScore * 0.9) { items = c.items; text = { en: c.en, th: c.th }; source = "claude"; }
+        if (c) console.warn(`claude plan ${day}/${kind} score ${scorePlan(p, c.items).toFixed(1)} vs solver ${dpScore.toFixed(1)}`);
+        if (c && scorePlan(p, c.items) >= dpScore * 0.95) { items = c.items; text = { en: c.en, th: c.th }; source = "claude"; }
+        else { text = await explainPlan(circleId, day, p, dp, sets).catch(() => null); if (text) source = "solver+claude"; }
       } catch (e) { console.warn("claude plan failed", kind, e); }
     }
     // Stability: keep the previous plan unless the new one is meaningfully better.
-    if (prevItems && !validatePlan(p, prevItems, { frozenBefore }).length && scorePlan(p, items) <= scorePlan(p, prevItems) * (1 + PLANNER.STABILITY_GAIN)) {
+    const upgradeExplanation = prevRow?.source === "solver" && source !== "solver" && scorePlan(p, items) >= scorePlan(p, prevItems ?? []) * 0.97;
+    if (prevItems && !upgradeExplanation && !validatePlan(p, prevItems, { frozenBefore }).length && scorePlan(p, items) <= scorePlan(p, prevItems) * (1 + PLANNER.STABILITY_GAIN)) {
       items = prevItems; source = "kept"; text = { en: prevRow!.explanation_en, th: prevRow!.explanation_th };
     }
     text ??= fallbackExplanation(day, p, items, sets);
-    const changed = !prevItems || JSON.stringify(prevItems) !== JSON.stringify(items) || prevRow?.label_en !== label.en;
+    const changed = !prevItems || JSON.stringify(prevItems) !== JSON.stringify(items) || prevRow?.label_en !== label.en || (upgradeExplanation && source !== "kept");
     const version = (prevRow?.version ?? 0) + (changed ? 1 : 0);
     if (!changed) {
       await db().from("plan_versions").update({ input_hash: inputHash }).eq("id", prevRow!.id);

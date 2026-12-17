@@ -9,7 +9,7 @@ export const aiEnabled = () => !!process.env.ANTHROPIC_API_KEY;
 /** Calls Claude with a forced tool so the reply is structured JSON matching `schema`. */
 export async function aiJson<T>(opts: {
   route: string; circleId?: string | null; system: string; prompt: string;
-  schema: Record<string, unknown>; maxTokens?: number; timeoutMs?: number;
+  schema: Record<string, unknown>; maxTokens?: number; timeoutMs?: number; effort?: "low" | "medium" | "high";
 }): Promise<T> {
   if (!aiEnabled()) throw new Error("AI disabled");
   if (opts.circleId) {
@@ -22,10 +22,11 @@ export async function aiJson<T>(opts: {
   try {
     const res = await client.messages.create({
       model: MODEL, max_tokens: opts.maxTokens ?? 4000, system: opts.system,
-      output_config: { format: { type: "json_schema", schema: strict(opts.schema) } },
+      output_config: { effort: opts.effort ?? "low", format: { type: "json_schema", schema: strict(opts.schema) } },
       messages: [{ role: "user", content: opts.prompt }],
     }, { timeout: opts.timeoutMs ?? 60_000, maxRetries: 1 });
     usage = res.usage;
+    if (res.stop_reason === "max_tokens") throw new Error("Ran out of tokens");
     const block = res.content.find((b) => b.type === "text");
     if (!block || block.type !== "text") throw new Error("No structured output");
     const out = JSON.parse(block.text) as T;

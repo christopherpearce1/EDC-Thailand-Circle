@@ -11,7 +11,7 @@ export function Timeline({ plan, sets, stages, mustSeeBy }: { plan: PlanRow; set
     <ol className="space-y-1.5 text-sm">
       {plan.items.map((i, k) => {
         if (i.type === "set") {
-          const s = sets.get(i.set_id!); const partial = s && (i.arrive !== s.start_at || i.leave !== s.end_at);
+          const s = sets.get(i.set_id!); const partial = s && (Date.parse(i.arrive!) !== Date.parse(s.start_at) || Date.parse(i.leave!) !== Date.parse(s.end_at));
           const ms = mustSeeBy(i.set_id!); const le = leaveBy.get(i.set_id!);
           return (
             <li key={k} className={`rounded-xl px-3 py-2 ${ms.length ? "bg-gold/15 border border-gold" : "bg-panel2"}`}>

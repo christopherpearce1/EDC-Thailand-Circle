@@ -38,7 +38,8 @@ const L = {
   th: { day: { fri: "วันศุกร์", sat: "วันเสาร์", sun: "วันอาทิตย์" }, plan: "แผน", walk: "เดินไป", min: "นาที", brk: "พัก", partial: "บางส่วน", must: "ต้องดู", leave: "ออกจาก", toCatch: "เพื่อไปทัน", meet: "จุดนัดพบ", friends: "เพื่อนอยู่ที่ไหน", splits: "จุดแยกและรวมกลุ่ม", walkT: "เวลาเดิน (นาที)", safety: "ความปลอดภัย", lostT: "ถ้าพลัดหลง", poi: "ปฐมพยาบาล น้ำ และล็อกเกอร์", phones: "เบอร์เพื่อน", gen: "สร้างเมื่อ", footer: "เวลาอาจเปลี่ยน โปรดดูจอที่เวที", alone: "คนเดียว", est: "ค่าประมาณ", none: "ยังไม่ได้ตั้ง", version: "v" },
 };
 
-const abbr = (name: string) => name.split(/\s+/).map((w) => w[0]).join("").toUpperCase().slice(0, 3);
+const abbr = (name: string) => { const w = name.split(/\s+/); return (w.length === 1 ? name.slice(0, 2) : w.map((x) => x[0]).join("")).toUpperCase().slice(0, 3); };
+const sameT = (a?: string, b?: string) => !!a && !!b && Date.parse(a) === Date.parse(b);
 
 export async function renderPlanPdf(inp: PdfInput): Promise<Buffer> {
   fonts();
@@ -46,7 +47,7 @@ export async function renderPlanPdf(inp: PdfInput): Promise<Buffer> {
   const dark = inp.theme === "dark";
   const C = { bg: dark ? "#000000" : "#ffffff", fg: dark ? "#ffffff" : "#000000", muted: dark ? "#b8b0d0" : "#555555", panel: dark ? "#16121f" : "#f1eef8", purple: "#7b2cff", yellow: dark ? "#ffe500" : "#7a5c00", gold: dark ? "#ffc400" : "#a06a00", red: "#ff3d5a" };
   const st = StyleSheet.create({
-    page: { backgroundColor: C.bg, color: C.fg, padding: 16, paddingBottom: 30, fontFamily: ["NotoSans", "NotoSansThai"], fontSize: 12 },
+    page: { backgroundColor: C.bg, color: C.fg, padding: 16, paddingBottom: 40, fontFamily: ["NotoSans", "NotoSansThai"], fontSize: 12 },
     h1: { fontSize: 22, fontWeight: 700 }, h2: { fontSize: 15, fontWeight: 700, marginTop: 12, marginBottom: 4, color: C.yellow },
     muted: { color: C.muted, fontSize: 10 }, row: { flexDirection: "row" },
     item: { backgroundColor: C.panel, borderRadius: 6, padding: 6, marginBottom: 4 },
@@ -77,7 +78,7 @@ export async function renderPlanPdf(inp: PdfInput): Promise<Buffer> {
         {p.items.map((i, k) => {
           if (i.type === "set") {
             const s = inp.sets[i.set_id!]; const ms = d.mustSeeBy[i.set_id!] ?? [];
-            const partial = s && (i.arrive !== s.start_at || i.leave !== s.end_at);
+            const partial = s && (!sameT(i.arrive, s.start_at) || !sameT(i.leave, s.end_at));
             const le = leaves.get(i.set_id!);
             return (
               <View key={k} style={[st.item, ms.length ? st.must : {}]} wrap={false}>
@@ -91,7 +92,7 @@ export async function renderPlanPdf(inp: PdfInput): Promise<Buffer> {
               </View>
             );
           }
-          if (i.type === "walk") return <Text key={k} style={{ fontSize: 11, marginBottom: 4, marginLeft: 6 }}>→ {tx.walk} {stageName.get(i.to!)} {hhmm(i.depart!)} ({Math.round((Date.parse(i.arrive!) - Date.parse(i.depart!)) / 60000)} {tx.min})</Text>;
+          if (i.type === "walk") return <Text key={k} style={{ fontSize: 11, marginBottom: 4, marginLeft: 6 }}>» {tx.walk} {stageName.get(i.to!)} {hhmm(i.depart!)} ({Math.round((Date.parse(i.arrive!) - Date.parse(i.depart!)) / 60000)} {tx.min})</Text>;
           return <Text key={k} style={{ fontSize: 12, marginBottom: 4, marginLeft: 6, color: C.yellow, fontWeight: 700 }}>{tx.brk} {hhmm(i.start!)}–{hhmm(i.end!)}</Text>;
         })}
         <Text style={st.h2}>{tx.meet}</Text>
@@ -110,7 +111,7 @@ export async function renderPlanPdf(inp: PdfInput): Promise<Buffer> {
             {friends.map((f) => {
               const w = whereAt(f.items, m);
               const lone = alone.some((a) => a.memberId === f.memberId && a.start <= m && m < a.end);
-              const txt = !w ? "" : w === "walk" ? "→" : w === "break" ? tx.brk.slice(0, 3) : stageAbbr.get(w) ?? w;
+              const txt = !w ? "" : w === "walk" ? "»" : w === "break" ? tx.brk.slice(0, 3) : stageAbbr.get(w) ?? w;
               return <Text key={f.memberId} style={[st.cell, { flex: 1, backgroundColor: lone ? C.red : "transparent", color: lone ? "#fff" : C.fg }]}>{txt}</Text>;
             })}
           </View>
@@ -118,7 +119,7 @@ export async function renderPlanPdf(inp: PdfInput): Promise<Buffer> {
         <Text style={{ ...st.muted, marginTop: 4 }}>{inp.stages.map((s) => `${stageAbbr.get(s.id)} = ${s.name}`).join(" · ")}{alone.length ? ` · red = ${tx.alone}` : ""}</Text>
         <Text style={st.h2}>{tx.splits}</Text>
         {d.splits.slice(1).map((s, i) => (
-          <Text key={i} style={{ fontSize: 9, marginBottom: 2 }}>{hhmm(s.at)}  {s.groups.map((g) => `${g.stage === "walk" ? "→" : g.stage === "break" ? tx.brk : stageAbbr.get(g.stage)}: ${g.who.join(", ")}`).join(" | ")}</Text>
+          <Text key={i} style={{ fontSize: 9, marginBottom: 2 }}>{hhmm(s.at)}  {s.groups.map((g) => `${g.stage === "walk" ? "»" : g.stage === "break" ? tx.brk : stageAbbr.get(g.stage)}: ${g.who.join(", ")}`).join(" | ")}</Text>
         ))}
         <Footer v={p.version} />
       </Page>,
