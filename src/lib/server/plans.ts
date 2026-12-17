@@ -64,27 +64,29 @@ async function buildClusters(circleId: string, allSets: SetRow[], allPrefs: Pref
   // Reuse labels if the clusters haven't changed.
   const prev = (await db().from("plan_versions").select("input_hash,label_en,label_th,kind").eq("circle_id", circleId).in("kind", ["cluster_a", "cluster_b"]).order("created_at", { ascending: false }).limit(2)).data ?? [];
   const a = prev.find((p) => p.kind === "cluster_a"), b = prev.find((p) => p.kind === "cluster_b");
-  if (a && b && a.input_hash?.endsWith("|" + hash) && b.input_hash?.endsWith("|" + hash) && a.label_en && b.label_en)
+  const generic = (l?: string | null) => !l || /^\s*(plan|cluster)\s*[ab12]?\s*$/i.test(l);
+  if (a && b && a.input_hash?.endsWith("|" + hash) && b.input_hash?.endsWith("|" + hash) && !generic(a.label_en) && !generic(b.label_en))
     return { of, hash, clean, labels: [{ en: a.label_en, th: a.label_th }, { en: b.label_en, th: b.label_th }] };
 
   const fallback = groups.map((g, k) => {
     const count = new Map<string, number>();
     for (const it of g) for (const t of tagBy.get(it.name)?.genre_tags ?? []) count.set(t, (count.get(t) ?? 0) + it.weight);
     const top = [...count.entries()].sort((x, y) => y[1] - x[1]).slice(0, 2).map((x) => x[0]);
-    const en = top.length ? top.join(" & ") : k === 0 ? "Plan A" : "Plan B";
-    return { en, th: en };
+    if (top.length) { const en = top.join(" & "); return { en, th: en }; }
+    return k === 0 ? { en: "Main Stage Energy", th: "สายเมนสเตจ" } : { en: "Deep Cuts Crew", th: "สายขุดเพลงลับ" };
   });
+  if (fallback[0].en === fallback[1].en) fallback[1] = { en: `${fallback[1].en} After Dark`, th: `${fallback[1].th} ยามดึก` };
   let labels = fallback;
-  if (aiEnabled() && items.length >= 2) {
+  if (aiEnabled() && items.length >= 1) {
     try {
       const r = await aiJson<{ a_en: string; a_th: string; b_en: string; b_th: string }>({
         route: "cluster_labels", circleId,
-        system: "You name music taste clusters for a group of friends at EDC Thailand. Short labels, 2-4 words, like 'Bass & Hardstyle' or 'House & Techno'. Thai labels may keep genre words in English.",
-        prompt: groups.map((g, k) => `Cluster ${k === 0 ? "A" : "B"}: ` + g.slice(0, 12).map((i) => `${i.name} [${(tagBy.get(i.name)?.genre_tags ?? []).join(", ")}]`).join("; ")).join("\n"),
+        system: "You name two festival plans for a group of friends at EDC Thailand 2026, one per music-taste cluster. Name each by its overarching genre (e.g. 'Bass & Hardstyle', 'Melodic Techno') or, when the mix is broad, a fun vibe descriptor (e.g. 'Sunset Groovers', 'Bass Face Brigade', 'Trance Family Reunion'). 2-4 words, punchy, and the two names must clearly differ. Never use 'Plan A', 'Plan B' or 'Cluster'. If a cluster is empty or tiny, invent a vibe name for whoever wants something different from the other cluster. Thai labels are a natural Thai rendering and may keep genre words in English.",
+        prompt: groups.map((g, k) => `Cluster ${k === 0 ? "A" : "B"}${g.length ? "" : " (empty)"}: ` + g.slice(0, 12).map((i) => `${i.name} [${(tagBy.get(i.name)?.genre_tags ?? []).join(", ")}]`).join("; ")).join("\n"),
         schema: { type: "object", properties: { a_en: { type: "string" }, a_th: { type: "string" }, b_en: { type: "string" }, b_th: { type: "string" } }, required: ["a_en", "a_th", "b_en", "b_th"] },
         maxTokens: 300, timeoutMs: 30_000,
       });
-      labels = [{ en: r.a_en, th: r.a_th }, { en: r.b_en, th: r.b_th }];
+      if (!generic(r.a_en) && !generic(r.b_en) && r.a_en !== r.b_en) labels = [{ en: r.a_en, th: r.a_th || r.a_en }, { en: r.b_en, th: r.b_th || r.b_en }];
     } catch (e) { console.warn("cluster label AI failed", e); }
   }
   return { of, hash, clean, labels };
@@ -234,7 +236,7 @@ export async function recomputeDay(circleId: string, day: Day, opts: { now?: Dat
     const label = kind === "combined" ? { en: "Combined", th: "รวมทุกคน" } : clusters.labels[kind === "cluster_a" ? 0 : 1];
     const inputHash = sha({ kind, s: p.sets.map((s) => [s.id, s.stageId, s.start, s.end, s.interest, s.mustSeeBy]), walk }) + "|" + clusters.hash;
     const prevRow = (await db().from("plan_versions").select("*").eq("circle_id", circleId).eq("day", day).eq("kind", kind).is("owner_member_id", null).order("version", { ascending: false }).limit(1).maybeSingle()).data;
-    if (prevRow && prevRow.input_hash === inputHash && !opts.force) return { kind, changed: false, source: "cache", version: prevRow.version };
+    if (prevRow && prevRow.input_hash === inputHash && prevRow.label_en === label.en && !opts.force) return { kind, changed: false, source: "cache", version: prevRow.version };
     if (prevRow && now >= p.close) return { kind, changed: false, source: "locked", version: prevRow.version };
 
     const prevItems = prevRow ? fromStored(prevRow.items) : null;
