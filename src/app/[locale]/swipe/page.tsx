@@ -45,7 +45,7 @@ export default function Swipe() {
           <div className="relative rounded-3xl overflow-hidden bg-panel border border-line"
             style={{ transform: `translate(${dx}px, ${dy}px) rotate(${dx / 20}deg)`, transition: start.current ? "none" : "transform .2s" }}>
             {a?.cover_url
-              ? <div className="relative h-44 sm:h-56"><img src={a.cover_url} alt="" className="absolute inset-0 w-full h-full object-cover" /><div className="absolute inset-0 bg-gradient-to-t from-panel to-transparent" /></div>
+              ? <div className="relative h-44 sm:h-56"><img src={a.cover_url} alt="" onError={(e) => { e.currentTarget.style.display = "none"; }} className="absolute inset-0 w-full h-full object-cover" /><div className="absolute inset-0 bg-gradient-to-t from-panel to-transparent" /></div>
               : <div className="h-3" />}
             <div className="relative p-4 pt-2">
               <h2 className="text-3xl font-extrabold leading-tight break-words">{card.artist}</h2>

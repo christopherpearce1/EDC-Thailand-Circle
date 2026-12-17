@@ -55,12 +55,12 @@ export default function Lineup() {
           return (
             <li key={s.id} className={`flex items-center gap-3 bg-panel rounded-2xl p-2 border ${lvl === "must_see" ? "border-gold" : "border-line"}`}>
               <button onClick={() => audio.play(s.artist)} className="relative tap rounded-xl overflow-hidden shrink-0 w-14 h-14 bg-panel2 flex items-center justify-center" aria-label="play">
-                {a?.cover_url && <img src={a.cover_url} alt="" className="absolute inset-0 w-full h-full object-cover opacity-70" />}
+                {a?.cover_url && <img src={a.cover_url} alt="" onError={(e) => { e.currentTarget.style.display = "none"; }} className="absolute inset-0 w-full h-full object-cover opacity-70" />}
                 <span className="relative text-xl">{audio.loading === s.artist ? "…" : audio.playing === s.artist ? "⏸" : "▶"}</span>
               </button>
               <div className="flex-1 min-w-0">
                 <div className="font-extrabold truncate">{s.artist}</div>
-                <div className="text-xs text-muted truncate">{hhmm(s.start_at)}–{hhmm(s.end_at)} · {stages.get(s.stage_id)}</div>
+                <div className="text-xs text-muted"><span className="whitespace-nowrap">{hhmm(s.start_at)}–{hhmm(s.end_at)}</span> · <span className="whitespace-nowrap">{stages.get(s.stage_id)}</span></div>
                 <div className="flex items-center gap-1 mt-1 flex-wrap">
                   {(a?.genre_tags ?? []).slice(0, 2).map((g) => <span key={g} className="chip !text-[10px] !py-0">{g}{(a?.confidence ?? 1) < 0.5 ? "?" : ""}</span>)}
                   <span className="flex -space-x-1.5 ml-1">
