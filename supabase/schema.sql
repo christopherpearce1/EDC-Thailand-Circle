@@ -45,8 +45,8 @@ create table if not exists plan_versions (
   explanation_en text, explanation_th text, diff_summary_en text, diff_summary_th text,
   score real, input_hash text, source text, created_at timestamptz not null default now());
 create unique index if not exists plan_versions_uniq on plan_versions(circle_id, day, kind, coalesce(owner_member_id, '00000000-0000-0000-0000-000000000000'::uuid), version);
-create table if not exists plan_choices (member_id uuid not null references members(id) on delete cascade, day text not null, plan_kind text not null, primary key (member_id, day));
-create table if not exists pdf_downloads (id bigserial primary key, member_id uuid not null references members(id) on delete cascade, day text not null, plan_kind text not null, plan_version int not null, downloaded_at timestamptz not null default now());
+create table if not exists plan_choices (member_id uuid not null references members(id) on delete cascade, day text not null, plan_kind text not null, updated_at timestamptz not null default now(), primary key (member_id, day));
+create table if not exists pdf_downloads (id bigserial primary key, member_id uuid not null references members(id) on delete cascade, day text not null, plan_kind text not null, plan_version int not null, snapshot_hash text, downloaded_at timestamptz not null default now());
 
 create table if not exists recompute_state (
   circle_id uuid not null references circles(id) on delete cascade, day text not null,

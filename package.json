@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "vitest run"
+    "test": "vitest run",
+    "seed": "node --env-file=.env.local scripts/seed.mjs",
+    "tag": "node --env-file=.env.local scripts/tag-artists.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.22.0",

@@ -257,11 +257,11 @@ export async function recomputeDay(circleId: string, day: Day, opts: { now?: Dat
 }
 
 /** Called opportunistically (e.g. after a GET). Runs at most one recompute per (circle, day). */
-export async function maybeRecompute(circleId: string, day: Day) {
+export async function maybeRecompute(circleId: string, day: Day, immediate = false, force = false) {
   const started = new Date().toISOString();
-  const { data: claimed } = await db().rpc("claim_recompute", { p_circle: circleId, p_day: day, p_quiet_s: PLANNER.RECOMPUTE_QUIET_MS / 1000, p_min_interval_s: PLANNER.RECOMPUTE_MIN_INTERVAL_MS / 1000 });
+  const { data: claimed } = await db().rpc("claim_recompute", { p_circle: circleId, p_day: day, p_quiet_s: immediate ? 0 : PLANNER.RECOMPUTE_QUIET_MS / 1000, p_min_interval_s: immediate ? 0 : PLANNER.RECOMPUTE_MIN_INTERVAL_MS / 1000 });
   if (!claimed) return false;
-  try { await recomputeDay(circleId, day); }
+  try { await recomputeDay(circleId, day, { force }); }
   finally { await db().rpc("finish_recompute", { p_circle: circleId, p_day: day, p_started: started }); }
   return true;
 }
