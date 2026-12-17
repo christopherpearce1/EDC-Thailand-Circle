@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Shell, Avatar, DayTabs } from "@/components/Shell";
 import { useAudio, useLocale, useMe, useT } from "@/components/ctx";
 import { usePoll } from "@/lib/client";
@@ -15,6 +15,7 @@ export default function Lineup() {
   const [stage, setStage] = useState(""); const [genre, setGenre] = useState(""); const [friendsOnly, setFriendsOnly] = useState(false);
   const { mine, pending, write } = usePrefs(me?.me.id, data?.prefs, (f) => setData((d) => (d ? { ...d, prefs: f(d.prefs) } : d)));
   const artists = useMemo(() => new Map((data?.artists ?? []).map((a) => [a.name, a])), [data]);
+  useEffect(() => { if (data) audio.prime(data.artists); }, [data]); // eslint-disable-line react-hooks/exhaustive-deps
   const stages = useMemo(() => new Map((data?.stages ?? []).map((s) => [s.id, s.name])), [data]);
   const memberBy = useMemo(() => new Map((me?.members ?? []).map((m) => [m.id, m])), [me]);
   const genres = useMemo(() => [...new Set((data?.artists ?? []).flatMap((a) => a.genre_tags ?? []))].sort(), [data]);
@@ -54,9 +55,9 @@ export default function Lineup() {
           const fans = data!.prefs.filter((p) => p.set_id === s.id);
           return (
             <li key={s.id} className={`flex items-center gap-3 bg-panel rounded-2xl p-2 border ${lvl === "must_see" ? "border-gold" : "border-line"}`}>
-              <button onClick={() => audio.play(s.artist)} className="relative tap rounded-xl overflow-hidden shrink-0 w-14 h-14 bg-panel2 flex items-center justify-center" aria-label="play">
+              <button onClick={() => audio.play(s.artist)} className={`relative tap rounded-xl overflow-hidden shrink-0 w-14 h-14 bg-panel2 flex items-center justify-center ${audio.playing === s.artist ? "ring-2 ring-purple" : ""}`} aria-label="play">
                 {a?.cover_url && <img src={a.cover_url} alt="" onError={(e) => { e.currentTarget.style.display = "none"; }} className="absolute inset-0 w-full h-full object-cover opacity-70" />}
-                <span className="relative text-xl">{audio.loading === s.artist ? "…" : audio.playing === s.artist ? "⏸" : "▶"}</span>
+                <span className="relative text-xl font-bold drop-shadow">{audio.loading === s.artist ? "…" : audio.playing === s.artist && !audio.paused ? "❚❚" : "▶"}</span>
               </button>
               <div className="flex-1 min-w-0">
                 <div className="font-extrabold truncate">{s.artist}</div>

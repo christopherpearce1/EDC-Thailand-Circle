@@ -16,7 +16,7 @@ const NAV: { href: string; key: keyof Dict; icon: string }[] = [
 
 export function Shell({ children, banner = true, player = true }: { children: React.ReactNode; banner?: boolean; player?: boolean }) {
   const l = useLocale(); const t = useT(); const path = usePathname(); const { data } = useMe();
-  const { playing, track, stop } = useAudio();
+  const { playing, paused, track, loading, toggle, stop } = useAudio();
   const router = useRouter();
   useEffect(() => { if (!getToken()) router.replace(`/${l}`); }, [l, router]);
   const other = l === "en" ? "th" : "en";
@@ -37,10 +37,14 @@ export function Shell({ children, banner = true, player = true }: { children: Re
       </header>
       <main className="px-3 pt-3">{children}</main>
       {playing && player && (
-        <div className="fixed left-0 right-0 bottom-[calc(env(safe-area-inset-bottom)+4rem)] z-40 mx-auto max-w-3xl px-3">
-          <button onClick={stop} className="w-full flex items-center gap-2 bg-purple rounded-xl px-3 py-2 text-sm text-left">
-            <span>⏸</span><span className="truncate"><b>{playing}</b> · {track}</span>
-          </button>
+        <div className="fixed left-0 right-0 bottom-[calc(env(safe-area-inset-bottom)+4rem)] z-40 mx-auto max-w-3xl px-3 pb-1">
+          <div className="flex items-center gap-2 bg-purple rounded-2xl pl-1 pr-2 py-1 shadow-lg shadow-purple/40">
+            <button onClick={toggle} className="tap w-12 h-12 rounded-full bg-white text-bg text-xl font-bold flex items-center justify-center" aria-label={paused ? "play" : "pause"}>
+              {loading === playing ? "…" : paused ? "▶" : "❚❚"}
+            </button>
+            <button onClick={toggle} className="flex-1 min-w-0 text-left text-sm"><b className="block truncate">{playing}</b><span className="block truncate text-xs opacity-80">{track ?? (loading ? "Loading…" : "No preview found")}</span></button>
+            <button onClick={stop} className="tap text-lg opacity-80" aria-label="close">✕</button>
+          </div>
         </div>
       )}
       <nav className="fixed bottom-0 left-0 right-0 z-40 bg-panel border-t border-line nav-safe">
