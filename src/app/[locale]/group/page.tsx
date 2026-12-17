@@ -35,7 +35,7 @@ export default function Group() {
       )}
       <p className="text-xs text-muted mb-2">{t("heatmapHint")}</p>
       {selected && (
-        <div className="sticky top-24 z-20 bg-panel2 border border-purple rounded-xl p-3 mb-2 text-sm" onClick={() => setSel(null)}>
+        <div className="sticky top-28 z-20 bg-panel2 border border-purple rounded-xl p-3 mb-2 text-sm" onClick={() => setSel(null)}>
           <b>{selected.artist}</b> {hhmm(selected.start_at)}–{hhmm(selected.end_at)}
           <div className="flex flex-wrap gap-2 mt-1">{(data?.prefs ?? []).filter((p) => p.set_id === sel).map((p) => { const m = memberBy.get(p.member_id); return m ? <span key={p.member_id} className="flex items-center gap-1"><Avatar name={m.nickname} color={m.avatar_color} ring={p.level === "must_see"} size={20} />{m.nickname}{p.level === "must_see" ? " ★" : ""}</span> : null; })}</div>
         </div>

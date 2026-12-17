@@ -14,7 +14,7 @@ const NAV: { href: string; key: keyof Dict; icon: string }[] = [
   { href: "pdf", key: "pdf", icon: "⤓" },
 ];
 
-export function Shell({ children, banner = true }: { children: React.ReactNode; banner?: boolean }) {
+export function Shell({ children, banner = true, player = true }: { children: React.ReactNode; banner?: boolean; player?: boolean }) {
   const l = useLocale(); const t = useT(); const path = usePathname(); const { data } = useMe();
   const { playing, track, stop } = useAudio();
   const router = useRouter();
@@ -25,18 +25,18 @@ export function Shell({ children, banner = true }: { children: React.ReactNode; 
     <div className="mx-auto max-w-3xl safe-b">
       <header className="sticky top-0 z-30 bg-bg/90 backdrop-blur border-b border-line px-4 pt-[env(safe-area-inset-top)]">
         <div className="flex items-center justify-between h-14 gap-2">
-          <Link href={`/${l}/lineup`} className="font-extrabold text-lg tracking-tight"><span className="text-yellow">EDC</span> <span className="neon">Circle</span></Link>
-          <div className="text-xs text-muted truncate flex-1 text-center">{data?.circle.name}</div>
-          <div className="flex items-center gap-1">
+          <Link href={`/${l}/lineup`} className="font-extrabold text-lg tracking-tight shrink-0"><span className="text-yellow">EDC</span> <span className="neon">Circle</span></Link>
+          <div className="text-xs text-muted truncate flex-1 min-w-0 text-center">{data?.circle.name}</div>
+          <div className="flex items-center gap-1 shrink-0">
             {data?.me.is_admin && <Link href={`/${l}/admin`} className="chip">{t("admin")}</Link>}
             <Link href={`/${l}/settings`} className="chip" aria-label="settings">⚙</Link>
             <a href={switchPath} className="chip font-bold">{other.toUpperCase()}</a>
           </div>
         </div>
-        {banner && <Link href={`/${l}/pdf`} className="block text-center text-xs font-semibold bg-yellow text-bg rounded-lg py-1.5 mb-2">📵 {t("noSignal")}</Link>}
+        {banner && <Link href={`/${l}/pdf`} className="block text-center text-xs font-semibold bg-yellow text-bg rounded-lg py-1.5 px-2 mb-2 leading-snug">📵 {t("noSignal")}</Link>}
       </header>
       <main className="px-3 pt-3">{children}</main>
-      {playing && (
+      {playing && player && (
         <div className="fixed left-0 right-0 bottom-[calc(env(safe-area-inset-bottom)+4rem)] z-40 mx-auto max-w-3xl px-3">
           <button onClick={stop} className="w-full flex items-center gap-2 bg-purple rounded-xl px-3 py-2 text-sm text-left">
             <span>⏸</span><span className="truncate"><b>{playing}</b> · {track}</span>

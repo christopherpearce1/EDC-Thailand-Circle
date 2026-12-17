@@ -34,7 +34,7 @@ export default function Swipe() {
   }
   const a = card ? artists.get(card.artist) : undefined;
   return (
-    <Shell>
+    <Shell player={false}>
       <DayTabs day={day} onChange={setDay} />
       <p className="text-center text-muted text-sm mb-2">{Math.min(idx + 1, deck.length)} / {deck.length}</p>
       {card ? (
@@ -42,23 +42,32 @@ export default function Swipe() {
           onPointerDown={(e) => { start.current = { x: e.clientX, y: e.clientY }; }}
           onPointerMove={(e) => { if (start.current) { setDx(e.clientX - start.current.x); setDy(e.clientY - start.current.y); } }}
           onPointerUp={() => { start.current = null; if (dy < -90 && Math.abs(dy) > Math.abs(dx)) act("must"); else if (dx > 90) act("like"); else if (dx < -90) act("skip"); else { setDx(0); setDy(0); } }}>
-          <div className="relative rounded-3xl overflow-hidden bg-panel border border-line aspect-[3/4] flex flex-col justify-end p-5"
+          <div className="relative rounded-3xl overflow-hidden bg-panel border border-line"
             style={{ transform: `translate(${dx}px, ${dy}px) rotate(${dx / 20}deg)`, transition: start.current ? "none" : "transform .2s" }}>
-            {a?.cover_url && <img src={a.cover_url} alt="" className="absolute inset-0 w-full h-full object-cover opacity-60" />}
-            <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/40 to-transparent" />
-            <div className="relative">
-              <h2 className="text-3xl font-extrabold">{card.artist}</h2>
+            {a?.cover_url
+              ? <div className="relative h-44 sm:h-56"><img src={a.cover_url} alt="" className="absolute inset-0 w-full h-full object-cover" /><div className="absolute inset-0 bg-gradient-to-t from-panel to-transparent" /></div>
+              : <div className="h-3" />}
+            <div className="relative p-4 pt-2">
+              <h2 className="text-3xl font-extrabold leading-tight break-words">{card.artist}</h2>
               <p className="text-muted">{hhmm(card.start_at)}–{hhmm(card.end_at)} · {stages.get(card.stage_id)}</p>
               <div className="flex flex-wrap gap-1 my-2">{(a?.genre_tags ?? []).map((g) => <span key={g} className="chip">{g}</span>)}{a?.energy ? <span className="chip">⚡{a.energy}/5</span> : null}</div>
-              <p className="text-sm">{l === "th" ? a?.vibe_blurb_th : a?.vibe_blurb_en}</p>
-              <button onClick={(e) => { e.stopPropagation(); setStarted(true); audio.play(card.artist); }} onPointerDown={(e) => e.stopPropagation()} className="btn btn-ghost mt-3">{audio.playing === card.artist ? "⏸" : "▶"} {!started ? t("tapToPlay") : ""}</button>
-              {mine.get(card.id) && <span className="ml-2 text-heart">{mine.get(card.id) === "must_see" ? "★" : "♥"}</span>}
+              {(a?.confidence ?? 0) >= 0.4 && <p className="text-sm">{l === "th" ? a?.vibe_blurb_th : a?.vibe_blurb_en}</p>}
+              <div className="flex items-center gap-3 mt-3">
+                <button onClick={(e) => { e.stopPropagation(); setStarted(true); audio.play(card.artist); }} onPointerDown={(e) => e.stopPropagation()} className="btn btn-ghost">
+                  {audio.loading === card.artist ? "…" : audio.playing === card.artist ? `⏸ ${t("pause")}` : `▶ ${t("tapToPlay")}`}
+                </button>
+                {mine.get(card.id) && <span className="text-2xl text-heart">{mine.get(card.id) === "must_see" ? "★" : "♥"}</span>}
+              </div>
+              {audio.playing === card.artist && audio.track && <p className="text-xs text-muted mt-1 truncate">♪ {audio.track}</p>}
             </div>
           </div>
-          <div className="grid grid-cols-3 gap-2 mt-3">
-            <button className="btn btn-ghost" onClick={() => act("skip")}>✕ {t("skip")}</button>
-            <button className="btn btn-ghost text-gold" onClick={() => act("must")}>★ {t("mustSee")}</button>
-            <button className="btn btn-primary" onClick={() => act("like")}>♥ {t("like")}</button>
+          <div className="h-20" />
+          <div className="fixed left-0 right-0 z-30 bottom-[calc(env(safe-area-inset-bottom)+4rem)] bg-bg/95 backdrop-blur border-t border-line">
+            <div className="mx-auto max-w-3xl grid grid-cols-3 gap-2 p-2">
+              <button className="btn btn-ghost whitespace-nowrap text-sm" onClick={() => act("skip")}>✕ {t("skip")}</button>
+              <button className="btn btn-ghost whitespace-nowrap text-sm text-gold" onClick={() => act("must")}>★ {t("mustSee")}</button>
+              <button className="btn btn-primary whitespace-nowrap text-sm" onClick={() => act("like")}>♥ {t("like")}</button>
+            </div>
           </div>
         </div>
       ) : data ? <p className="text-center text-xl mt-10">{t("swipeDone")}</p> : <p>…</p>}

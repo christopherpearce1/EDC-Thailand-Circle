@@ -17,7 +17,7 @@ html, body { background: #07050d; color: #f4f1ff; }
 body { font-family: var(--font-rubik), var(--font-thai), system-ui, sans-serif; line-height: 1.5; -webkit-tap-highlight-color: transparent; }
 :lang(th) body, :lang(th) * { line-height: 1.7; }
 .tap { min-height: 48px; min-width: 48px; }
-.safe-b { padding-bottom: calc(env(safe-area-inset-bottom) + 4.5rem); }
+.safe-b { padding-bottom: calc(env(safe-area-inset-bottom) + 8.5rem); }
 .nav-safe { padding-bottom: env(safe-area-inset-bottom); }
 .neon { text-shadow: 0 0 12px rgba(123, 44, 255, 0.8); }
 input, select, textarea { background: #1d1730; border: 1px solid #2c2445; border-radius: 12px; padding: 12px 14px; color: #fff; width: 100%; font-size: 16px; }

@@ -17,8 +17,8 @@ export default function Settings() {
     <Shell>
       <section className="bg-panel rounded-2xl p-4 border border-line mb-4">
         <h2 className="font-bold mb-2">{t("invite")}</h2>
-        <div className="flex gap-2"><input readOnly value={link} onFocus={(e) => e.target.select()} />
-          <button className="btn btn-primary" onClick={async () => { if (navigator.share) await navigator.share({ url: link, title: "EDC Circle" }).catch(() => {}); else { await navigator.clipboard.writeText(link); setCopied(true); } }}>{copied ? t("copied") : t("copy")}</button></div>
+        <div className="flex gap-2"><input readOnly className="min-w-0" value={link} onFocus={(e) => e.target.select()} />
+          <button className="btn btn-primary shrink-0" onClick={async () => { if (navigator.share) await navigator.share({ url: link, title: "EDC Circle" }).catch(() => {}); else { await navigator.clipboard.writeText(link); setCopied(true); } }}>{copied ? t("copied") : t("copy")}</button></div>
         <div className="flex flex-wrap gap-2 mt-3">{data.members.map((m) => <span key={m.id} className="flex items-center gap-1 text-sm"><Avatar name={m.nickname} color={m.avatar_color} />{m.nickname}{m.id === data.me.id ? ` (${t("you")})` : ""}</span>)}</div>
       </section>
       <section className="bg-panel rounded-2xl p-4 border border-line space-y-3">
