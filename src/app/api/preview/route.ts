@@ -22,7 +22,9 @@ export const GET = handle(async (req) => {
   if (!name) throw new HttpError(400, "artist required");
   const { data: row } = await db().from("artists").select("preview_url,preview_track,cover_url,preview_override,updated_at").eq("name", name).maybeSingle();
   // Deezer preview URLs are signed and expire; refresh after 12h unless admin pinned it.
-  if (row?.preview_url && (row.preview_override || Date.now() - Date.parse(row.updated_at) < 12 * 3600_000)) return Response.json(row);
+  const exp = Number(row?.preview_url?.match(/exp=(\d+)/)?.[1] ?? 0) * 1000; // Deezer links expire after ~15 min
+  const fresh = row?.preview_url && (exp ? exp - Date.now() > 60_000 : Date.now() - Date.parse(row.updated_at) < 12 * 3600_000);
+  if (row?.preview_url && (row.preview_override || fresh)) return Response.json(row);
   const found = (await deezer(name).catch(() => null)) ?? (await itunes(name).catch(() => null));
   if (found) await db().from("artists").upsert({ name, ...found, updated_at: new Date().toISOString() }, { onConflict: "name" });
   return Response.json(found ?? { preview_url: null });
