@@ -1,0 +1,1568 @@
+{
+  "festival": "EDC Thailand 2026",
+  "tz": "Asia/Bangkok",
+  "source": "Festival Dust schedule images (r/electricdaisycarnival), Day 1-3",
+  "stages": [
+    {
+      "id": "kinetic-field",
+      "name": "Kinetic Field"
+    },
+    {
+      "id": "circuit-grounds",
+      "name": "Circuit Grounds"
+    },
+    {
+      "id": "neon-garden",
+      "name": "Neon Garden"
+    },
+    {
+      "id": "stereobloom",
+      "name": "Stereobloom"
+    },
+    {
+      "id": "bionic-jungle",
+      "name": "Bionic Jungle"
+    },
+    {
+      "id": "boombox",
+      "name": "Boombox Stage"
+    }
+  ],
+  "sets": [
+    {
+      "id": "fri-kf-1600",
+      "day": "fri",
+      "stage_id": "kinetic-field",
+      "artist": "Hanky",
+      "members": [
+        "Hanky"
+      ],
+      "start": "2026-12-18T16:00:00+07:00",
+      "end": "2026-12-18T17:09:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "fri-kf-1709",
+      "day": "fri",
+      "stage_id": "kinetic-field",
+      "artist": "Sabai",
+      "members": [
+        "Sabai"
+      ],
+      "start": "2026-12-18T17:09:00+07:00",
+      "end": "2026-12-18T18:09:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "fri-kf-1809",
+      "day": "fri",
+      "stage_id": "kinetic-field",
+      "artist": "Wujackers",
+      "members": [
+        "Wujackers"
+      ],
+      "start": "2026-12-18T18:09:00+07:00",
+      "end": "2026-12-18T19:09:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "fri-kf-1909",
+      "day": "fri",
+      "stage_id": "kinetic-field",
+      "artist": "Funk Tribu",
+      "members": [
+        "Funk Tribu"
+      ],
+      "start": "2026-12-18T19:09:00+07:00",
+      "end": "2026-12-18T20:09:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "fri-kf-2009",
+      "day": "fri",
+      "stage_id": "kinetic-field",
+      "artist": "Above & Beyond",
+      "members": [
+        "Above & Beyond"
+      ],
+      "start": "2026-12-18T20:09:00+07:00",
+      "end": "2026-12-18T21:24:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "fri-kf-2124",
+      "day": "fri",
+      "stage_id": "kinetic-field",
+      "artist": "Dom Dolla",
+      "members": [
+        "Dom Dolla"
+      ],
+      "start": "2026-12-18T21:24:00+07:00",
+      "end": "2026-12-18T22:54:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "fri-kf-2300",
+      "day": "fri",
+      "stage_id": "kinetic-field",
+      "artist": "Charlotte de Witte",
+      "members": [
+        "Charlotte de Witte"
+      ],
+      "start": "2026-12-18T23:00:00+07:00",
+      "end": "2026-12-19T00:30:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "fri-cg-1600",
+      "day": "fri",
+      "stage_id": "circuit-grounds",
+      "artist": "Nghtshift",
+      "members": [
+        "Nghtshift"
+      ],
+      "start": "2026-12-18T16:00:00+07:00",
+      "end": "2026-12-18T17:05:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "fri-cg-1705",
+      "day": "fri",
+      "stage_id": "circuit-grounds",
+      "artist": "Kamiko",
+      "members": [
+        "Kamiko"
+      ],
+      "start": "2026-12-18T17:05:00+07:00",
+      "end": "2026-12-18T18:10:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "fri-cg-1810",
+      "day": "fri",
+      "stage_id": "circuit-grounds",
+      "artist": "Dennett",
+      "members": [
+        "Dennett"
+      ],
+      "start": "2026-12-18T18:10:00+07:00",
+      "end": "2026-12-18T19:10:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "fri-cg-1910",
+      "day": "fri",
+      "stage_id": "circuit-grounds",
+      "artist": "Basstripper",
+      "members": [
+        "Basstripper"
+      ],
+      "start": "2026-12-18T19:10:00+07:00",
+      "end": "2026-12-18T20:10:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "fri-cg-2010",
+      "day": "fri",
+      "stage_id": "circuit-grounds",
+      "artist": "Peekaboo",
+      "members": [
+        "Peekaboo"
+      ],
+      "start": "2026-12-18T20:10:00+07:00",
+      "end": "2026-12-18T21:10:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "fri-cg-2110",
+      "day": "fri",
+      "stage_id": "circuit-grounds",
+      "artist": "Andy C",
+      "members": [
+        "Andy C"
+      ],
+      "start": "2026-12-18T21:10:00+07:00",
+      "end": "2026-12-18T22:10:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "fri-cg-2210",
+      "day": "fri",
+      "stage_id": "circuit-grounds",
+      "artist": "ATLiens",
+      "members": [
+        "ATLiens"
+      ],
+      "start": "2026-12-18T22:10:00+07:00",
+      "end": "2026-12-18T23:10:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "fri-cg-2315",
+      "day": "fri",
+      "stage_id": "circuit-grounds",
+      "artist": "Subtronics B2B Level Up",
+      "members": [
+        "Subtronics",
+        "Level Up"
+      ],
+      "start": "2026-12-18T23:15:00+07:00",
+      "end": "2026-12-19T00:30:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "fri-ng-1600",
+      "day": "fri",
+      "stage_id": "neon-garden",
+      "artist": "Ana Rova",
+      "members": [
+        "Ana Rova"
+      ],
+      "start": "2026-12-18T16:00:00+07:00",
+      "end": "2026-12-18T17:15:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "fri-ng-1715",
+      "day": "fri",
+      "stage_id": "neon-garden",
+      "artist": "Baggi",
+      "members": [
+        "Baggi"
+      ],
+      "start": "2026-12-18T17:15:00+07:00",
+      "end": "2026-12-18T18:30:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "fri-ng-1830",
+      "day": "fri",
+      "stage_id": "neon-garden",
+      "artist": "&friends",
+      "members": [
+        "&friends"
+      ],
+      "start": "2026-12-18T18:30:00+07:00",
+      "end": "2026-12-18T20:00:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "fri-ng-2000",
+      "day": "fri",
+      "stage_id": "neon-garden",
+      "artist": "WhoMadeWho",
+      "members": [
+        "WhoMadeWho"
+      ],
+      "start": "2026-12-18T20:00:00+07:00",
+      "end": "2026-12-18T21:30:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "fri-ng-2130",
+      "day": "fri",
+      "stage_id": "neon-garden",
+      "artist": "CamelPhat",
+      "members": [
+        "CamelPhat"
+      ],
+      "start": "2026-12-18T21:30:00+07:00",
+      "end": "2026-12-18T23:00:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "fri-ng-2300",
+      "day": "fri",
+      "stage_id": "neon-garden",
+      "artist": "Vintage Culture",
+      "members": [
+        "Vintage Culture"
+      ],
+      "start": "2026-12-18T23:00:00+07:00",
+      "end": "2026-12-19T00:30:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "fri-sb-1600",
+      "day": "fri",
+      "stage_id": "stereobloom",
+      "artist": "Guide",
+      "members": [
+        "Guide"
+      ],
+      "start": "2026-12-18T16:00:00+07:00",
+      "end": "2026-12-18T17:00:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "fri-sb-1700",
+      "day": "fri",
+      "stage_id": "stereobloom",
+      "artist": "Coop",
+      "members": [
+        "Coop"
+      ],
+      "start": "2026-12-18T17:00:00+07:00",
+      "end": "2026-12-18T18:00:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "fri-sb-1800",
+      "day": "fri",
+      "stage_id": "stereobloom",
+      "artist": "Jackie Hollander",
+      "members": [
+        "Jackie Hollander"
+      ],
+      "start": "2026-12-18T18:00:00+07:00",
+      "end": "2026-12-18T19:15:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "fri-sb-1915",
+      "day": "fri",
+      "stage_id": "stereobloom",
+      "artist": "Omnom",
+      "members": [
+        "Omnom"
+      ],
+      "start": "2026-12-18T19:15:00+07:00",
+      "end": "2026-12-18T20:30:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "fri-sb-2030",
+      "day": "fri",
+      "stage_id": "stereobloom",
+      "artist": "Kream",
+      "members": [
+        "Kream"
+      ],
+      "start": "2026-12-18T20:30:00+07:00",
+      "end": "2026-12-18T21:45:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "fri-sb-2145",
+      "day": "fri",
+      "stage_id": "stereobloom",
+      "artist": "Korolova",
+      "members": [
+        "Korolova"
+      ],
+      "start": "2026-12-18T21:45:00+07:00",
+      "end": "2026-12-18T23:00:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "fri-sb-2300",
+      "day": "fri",
+      "stage_id": "stereobloom",
+      "artist": "Odd Mob",
+      "members": [
+        "Odd Mob"
+      ],
+      "start": "2026-12-18T23:00:00+07:00",
+      "end": "2026-12-19T00:30:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "fri-bj-1600",
+      "day": "fri",
+      "stage_id": "bionic-jungle",
+      "artist": "JWP.",
+      "members": [
+        "JWP."
+      ],
+      "start": "2026-12-18T16:00:00+07:00",
+      "end": "2026-12-18T17:15:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "fri-bj-1715",
+      "day": "fri",
+      "stage_id": "bionic-jungle",
+      "artist": "PNNY Collective",
+      "members": [
+        "PNNY Collective"
+      ],
+      "start": "2026-12-18T17:15:00+07:00",
+      "end": "2026-12-18T18:30:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "fri-bj-1830",
+      "day": "fri",
+      "stage_id": "bionic-jungle",
+      "artist": "Peterblue",
+      "members": [
+        "Peterblue"
+      ],
+      "start": "2026-12-18T18:30:00+07:00",
+      "end": "2026-12-18T20:00:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "fri-bj-2000",
+      "day": "fri",
+      "stage_id": "bionic-jungle",
+      "artist": "Barbara Lago",
+      "members": [
+        "Barbara Lago"
+      ],
+      "start": "2026-12-18T20:00:00+07:00",
+      "end": "2026-12-18T21:30:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "fri-bj-2130",
+      "day": "fri",
+      "stage_id": "bionic-jungle",
+      "artist": "Adiel B2B Anne",
+      "members": [
+        "Adiel",
+        "Anne"
+      ],
+      "start": "2026-12-18T21:30:00+07:00",
+      "end": "2026-12-18T23:00:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "fri-bj-2300",
+      "day": "fri",
+      "stage_id": "bionic-jungle",
+      "artist": "Noise Mafia B2B Afem Syko",
+      "members": [
+        "Noise Mafia",
+        "Afem Syko"
+      ],
+      "start": "2026-12-18T23:00:00+07:00",
+      "end": "2026-12-19T00:30:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "fri-bb-1600",
+      "day": "fri",
+      "stage_id": "boombox",
+      "artist": "B-Set B2B Ex-Dee",
+      "members": [
+        "B-Set",
+        "Ex-Dee"
+      ],
+      "start": "2026-12-18T16:00:00+07:00",
+      "end": "2026-12-18T17:15:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "fri-bb-1715",
+      "day": "fri",
+      "stage_id": "boombox",
+      "artist": "Sean Fortune",
+      "members": [
+        "Sean Fortune"
+      ],
+      "start": "2026-12-18T17:15:00+07:00",
+      "end": "2026-12-18T18:30:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "fri-bb-1830",
+      "day": "fri",
+      "stage_id": "boombox",
+      "artist": "BazerX",
+      "members": [
+        "BazerX"
+      ],
+      "start": "2026-12-18T18:30:00+07:00",
+      "end": "2026-12-18T19:30:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "fri-bb-1930",
+      "day": "fri",
+      "stage_id": "boombox",
+      "artist": "Hi3nd",
+      "members": [
+        "Hi3nd"
+      ],
+      "start": "2026-12-18T19:30:00+07:00",
+      "end": "2026-12-18T20:30:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "fri-bb-2030",
+      "day": "fri",
+      "stage_id": "boombox",
+      "artist": "Baivia",
+      "members": [
+        "Baivia"
+      ],
+      "start": "2026-12-18T20:30:00+07:00",
+      "end": "2026-12-18T21:30:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "fri-bb-2130",
+      "day": "fri",
+      "stage_id": "boombox",
+      "artist": "L33",
+      "members": [
+        "L33"
+      ],
+      "start": "2026-12-18T21:30:00+07:00",
+      "end": "2026-12-18T22:30:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "fri-bb-2230",
+      "day": "fri",
+      "stage_id": "boombox",
+      "artist": "Siren",
+      "members": [
+        "Siren"
+      ],
+      "start": "2026-12-18T22:30:00+07:00",
+      "end": "2026-12-18T23:30:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "fri-bb-2330",
+      "day": "fri",
+      "stage_id": "boombox",
+      "artist": "Tini Space",
+      "members": [
+        "Tini Space"
+      ],
+      "start": "2026-12-18T23:30:00+07:00",
+      "end": "2026-12-19T00:30:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sat-kf-1600",
+      "day": "sat",
+      "stage_id": "kinetic-field",
+      "artist": "Am Not Joy",
+      "members": [
+        "Am Not Joy"
+      ],
+      "start": "2026-12-19T16:00:00+07:00",
+      "end": "2026-12-19T17:15:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sat-kf-1715",
+      "day": "sat",
+      "stage_id": "kinetic-field",
+      "artist": "Kikie",
+      "members": [
+        "Kikie"
+      ],
+      "start": "2026-12-19T17:15:00+07:00",
+      "end": "2026-12-19T18:30:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sat-kf-1830",
+      "day": "sat",
+      "stage_id": "kinetic-field",
+      "artist": "Subtronics",
+      "members": [
+        "Subtronics"
+      ],
+      "start": "2026-12-19T18:30:00+07:00",
+      "end": "2026-12-19T19:30:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sat-kf-1935",
+      "day": "sat",
+      "stage_id": "kinetic-field",
+      "artist": "Kaskade",
+      "members": [
+        "Kaskade"
+      ],
+      "start": "2026-12-19T19:35:00+07:00",
+      "end": "2026-12-19T20:39:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sat-kf-2039",
+      "day": "sat",
+      "stage_id": "kinetic-field",
+      "artist": "James Hype",
+      "members": [
+        "James Hype"
+      ],
+      "start": "2026-12-19T20:39:00+07:00",
+      "end": "2026-12-19T21:39:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sat-kf-2144",
+      "day": "sat",
+      "stage_id": "kinetic-field",
+      "artist": "Mau P",
+      "members": [
+        "Mau P"
+      ],
+      "start": "2026-12-19T21:44:00+07:00",
+      "end": "2026-12-19T23:04:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sat-kf-2310",
+      "day": "sat",
+      "stage_id": "kinetic-field",
+      "artist": "Martin Garrix",
+      "members": [
+        "Martin Garrix"
+      ],
+      "start": "2026-12-19T23:10:00+07:00",
+      "end": "2026-12-20T00:30:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sat-cg-1600",
+      "day": "sat",
+      "stage_id": "circuit-grounds",
+      "artist": "Jaidee",
+      "members": [
+        "Jaidee"
+      ],
+      "start": "2026-12-19T16:00:00+07:00",
+      "end": "2026-12-19T17:00:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sat-cg-1700",
+      "day": "sat",
+      "stage_id": "circuit-grounds",
+      "artist": "Kaku",
+      "members": [
+        "Kaku"
+      ],
+      "start": "2026-12-19T17:00:00+07:00",
+      "end": "2026-12-19T18:15:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sat-cg-1815",
+      "day": "sat",
+      "stage_id": "circuit-grounds",
+      "artist": "Taiki Nulight",
+      "members": [
+        "Taiki Nulight"
+      ],
+      "start": "2026-12-19T18:15:00+07:00",
+      "end": "2026-12-19T19:15:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sat-cg-1915",
+      "day": "sat",
+      "stage_id": "circuit-grounds",
+      "artist": "Space 92 B2B Popof",
+      "members": [
+        "Space 92",
+        "Popof"
+      ],
+      "start": "2026-12-19T19:15:00+07:00",
+      "end": "2026-12-19T20:30:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sat-cg-2030",
+      "day": "sat",
+      "stage_id": "circuit-grounds",
+      "artist": "Kanine B2B Sota",
+      "members": [
+        "Kanine",
+        "Sota"
+      ],
+      "start": "2026-12-19T20:30:00+07:00",
+      "end": "2026-12-19T21:45:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sat-cg-2145",
+      "day": "sat",
+      "stage_id": "circuit-grounds",
+      "artist": "Restricted",
+      "members": [
+        "Restricted"
+      ],
+      "start": "2026-12-19T21:45:00+07:00",
+      "end": "2026-12-19T23:00:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sat-cg-2300",
+      "day": "sat",
+      "stage_id": "circuit-grounds",
+      "artist": "I Hate Models",
+      "members": [
+        "I Hate Models"
+      ],
+      "start": "2026-12-19T23:00:00+07:00",
+      "end": "2026-12-20T00:30:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sat-ng-1600",
+      "day": "sat",
+      "stage_id": "neon-garden",
+      "artist": "Noon",
+      "members": [
+        "Noon"
+      ],
+      "start": "2026-12-19T16:00:00+07:00",
+      "end": "2026-12-19T17:15:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sat-ng-1715",
+      "day": "sat",
+      "stage_id": "neon-garden",
+      "artist": "Nakadia",
+      "members": [
+        "Nakadia"
+      ],
+      "start": "2026-12-19T17:15:00+07:00",
+      "end": "2026-12-19T18:30:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sat-ng-1830",
+      "day": "sat",
+      "stage_id": "neon-garden",
+      "artist": "Supergloss",
+      "members": [
+        "Supergloss"
+      ],
+      "start": "2026-12-19T18:30:00+07:00",
+      "end": "2026-12-19T20:00:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sat-ng-2000",
+      "day": "sat",
+      "stage_id": "neon-garden",
+      "artist": "Horsegiirl",
+      "members": [
+        "Horsegiirl"
+      ],
+      "start": "2026-12-19T20:00:00+07:00",
+      "end": "2026-12-19T21:30:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sat-ng-2130",
+      "day": "sat",
+      "stage_id": "neon-garden",
+      "artist": "VTSS",
+      "members": [
+        "VTSS"
+      ],
+      "start": "2026-12-19T21:30:00+07:00",
+      "end": "2026-12-19T23:00:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sat-ng-2300",
+      "day": "sat",
+      "stage_id": "neon-garden",
+      "artist": "Afem Syko B2B Funk Tribu",
+      "members": [
+        "Afem Syko",
+        "Funk Tribu"
+      ],
+      "start": "2026-12-19T23:00:00+07:00",
+      "end": "2026-12-20T00:30:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sat-sb-1600",
+      "day": "sat",
+      "stage_id": "stereobloom",
+      "artist": "Thanac",
+      "members": [
+        "Thanac"
+      ],
+      "start": "2026-12-19T16:00:00+07:00",
+      "end": "2026-12-19T17:00:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sat-sb-1700",
+      "day": "sat",
+      "stage_id": "stereobloom",
+      "artist": "Daxson",
+      "members": [
+        "Daxson"
+      ],
+      "start": "2026-12-19T17:00:00+07:00",
+      "end": "2026-12-19T18:00:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sat-sb-1800",
+      "day": "sat",
+      "stage_id": "stereobloom",
+      "artist": "Alpha 9",
+      "members": [
+        "Alpha 9"
+      ],
+      "start": "2026-12-19T18:00:00+07:00",
+      "end": "2026-12-19T19:00:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sat-sb-1900",
+      "day": "sat",
+      "stage_id": "stereobloom",
+      "artist": "Giuseppe",
+      "members": [
+        "Giuseppe"
+      ],
+      "start": "2026-12-19T19:00:00+07:00",
+      "end": "2026-12-19T20:00:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sat-sb-2000",
+      "day": "sat",
+      "stage_id": "stereobloom",
+      "artist": "Andrew Rayel",
+      "members": [
+        "Andrew Rayel"
+      ],
+      "start": "2026-12-19T20:00:00+07:00",
+      "end": "2026-12-19T21:00:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sat-sb-2100",
+      "day": "sat",
+      "stage_id": "stereobloom",
+      "artist": "Paul van Dyk",
+      "members": [
+        "Paul van Dyk"
+      ],
+      "start": "2026-12-19T21:00:00+07:00",
+      "end": "2026-12-19T22:00:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sat-sb-2200",
+      "day": "sat",
+      "stage_id": "stereobloom",
+      "artist": "Hannah Laing",
+      "members": [
+        "Hannah Laing"
+      ],
+      "start": "2026-12-19T22:00:00+07:00",
+      "end": "2026-12-19T23:15:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sat-sb-2315",
+      "day": "sat",
+      "stage_id": "stereobloom",
+      "artist": "Marlo",
+      "members": [
+        "Marlo"
+      ],
+      "start": "2026-12-19T23:15:00+07:00",
+      "end": "2026-12-20T00:30:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sat-bj-1600",
+      "day": "sat",
+      "stage_id": "bionic-jungle",
+      "artist": "Ekanan",
+      "members": [
+        "Ekanan"
+      ],
+      "start": "2026-12-19T16:00:00+07:00",
+      "end": "2026-12-19T17:15:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sat-bj-1715",
+      "day": "sat",
+      "stage_id": "bionic-jungle",
+      "artist": "Gudfella",
+      "members": [
+        "Gudfella"
+      ],
+      "start": "2026-12-19T17:15:00+07:00",
+      "end": "2026-12-19T18:30:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sat-bj-1830",
+      "day": "sat",
+      "stage_id": "bionic-jungle",
+      "artist": "Omri.",
+      "members": [
+        "Omri."
+      ],
+      "start": "2026-12-19T18:30:00+07:00",
+      "end": "2026-12-19T20:00:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sat-bj-2000",
+      "day": "sat",
+      "stage_id": "bionic-jungle",
+      "artist": "Alex Wann",
+      "members": [
+        "Alex Wann"
+      ],
+      "start": "2026-12-19T20:00:00+07:00",
+      "end": "2026-12-19T21:30:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sat-bj-2130",
+      "day": "sat",
+      "stage_id": "bionic-jungle",
+      "artist": "Rafael",
+      "members": [
+        "Rafael"
+      ],
+      "start": "2026-12-19T21:30:00+07:00",
+      "end": "2026-12-19T23:00:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sat-bj-2300",
+      "day": "sat",
+      "stage_id": "bionic-jungle",
+      "artist": "Chasewest",
+      "members": [
+        "Chasewest"
+      ],
+      "start": "2026-12-19T23:00:00+07:00",
+      "end": "2026-12-20T00:30:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sat-bb-1600",
+      "day": "sat",
+      "stage_id": "boombox",
+      "artist": "Lee:On",
+      "members": [
+        "Lee:On"
+      ],
+      "start": "2026-12-19T16:00:00+07:00",
+      "end": "2026-12-19T17:10:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sat-bb-1710",
+      "day": "sat",
+      "stage_id": "boombox",
+      "artist": "No Sense",
+      "members": [
+        "No Sense"
+      ],
+      "start": "2026-12-19T17:10:00+07:00",
+      "end": "2026-12-19T18:05:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sat-bb-1805",
+      "day": "sat",
+      "stage_id": "boombox",
+      "artist": "Certified",
+      "members": [
+        "Certified"
+      ],
+      "start": "2026-12-19T18:05:00+07:00",
+      "end": "2026-12-19T19:00:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sat-bb-1900",
+      "day": "sat",
+      "stage_id": "boombox",
+      "artist": "Xulalit",
+      "members": [
+        "Xulalit"
+      ],
+      "start": "2026-12-19T19:00:00+07:00",
+      "end": "2026-12-19T19:55:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sat-bb-1955",
+      "day": "sat",
+      "stage_id": "boombox",
+      "artist": "Elsss",
+      "members": [
+        "Elsss"
+      ],
+      "start": "2026-12-19T19:55:00+07:00",
+      "end": "2026-12-19T20:50:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sat-bb-2050",
+      "day": "sat",
+      "stage_id": "boombox",
+      "artist": "Fazad",
+      "members": [
+        "Fazad"
+      ],
+      "start": "2026-12-19T20:50:00+07:00",
+      "end": "2026-12-19T21:45:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sat-bb-2145",
+      "day": "sat",
+      "stage_id": "boombox",
+      "artist": "Lisitsyn",
+      "members": [
+        "Lisitsyn"
+      ],
+      "start": "2026-12-19T21:45:00+07:00",
+      "end": "2026-12-19T22:40:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sat-bb-2240",
+      "day": "sat",
+      "stage_id": "boombox",
+      "artist": "Yann Lawyer",
+      "members": [
+        "Yann Lawyer"
+      ],
+      "start": "2026-12-19T22:40:00+07:00",
+      "end": "2026-12-19T23:35:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sat-bb-2335",
+      "day": "sat",
+      "stage_id": "boombox",
+      "artist": "Sam Linden",
+      "members": [
+        "Sam Linden"
+      ],
+      "start": "2026-12-19T23:35:00+07:00",
+      "end": "2026-12-20T00:30:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sun-kf-1600",
+      "day": "sun",
+      "stage_id": "kinetic-field",
+      "artist": "Bravery",
+      "members": [
+        "Bravery"
+      ],
+      "start": "2026-12-20T16:00:00+07:00",
+      "end": "2026-12-20T17:10:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sun-kf-1710",
+      "day": "sun",
+      "stage_id": "kinetic-field",
+      "artist": "Juntaro",
+      "members": [
+        "Juntaro"
+      ],
+      "start": "2026-12-20T17:10:00+07:00",
+      "end": "2026-12-20T18:24:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sun-kf-1824",
+      "day": "sun",
+      "stage_id": "kinetic-field",
+      "artist": "Carta",
+      "members": [
+        "Carta"
+      ],
+      "start": "2026-12-20T18:24:00+07:00",
+      "end": "2026-12-20T19:24:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sun-kf-1924",
+      "day": "sun",
+      "stage_id": "kinetic-field",
+      "artist": "Miss Monique",
+      "members": [
+        "Miss Monique"
+      ],
+      "start": "2026-12-20T19:24:00+07:00",
+      "end": "2026-12-20T20:24:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sun-kf-2024",
+      "day": "sun",
+      "stage_id": "kinetic-field",
+      "artist": "Worship",
+      "members": [
+        "Worship"
+      ],
+      "start": "2026-12-20T20:24:00+07:00",
+      "end": "2026-12-20T21:39:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sun-kf-2139",
+      "day": "sun",
+      "stage_id": "kinetic-field",
+      "artist": "Green Velvet B2B Steve",
+      "members": [
+        "Green Velvet",
+        "Steve"
+      ],
+      "start": "2026-12-20T21:39:00+07:00",
+      "end": "2026-12-20T23:09:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sun-kf-2315",
+      "day": "sun",
+      "stage_id": "kinetic-field",
+      "artist": "DJ Snake",
+      "members": [
+        "DJ Snake"
+      ],
+      "start": "2026-12-20T23:15:00+07:00",
+      "end": "2026-12-21T00:30:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sun-cg-1600",
+      "day": "sun",
+      "stage_id": "circuit-grounds",
+      "artist": "Sundaysundae",
+      "members": [
+        "Sundaysundae"
+      ],
+      "start": "2026-12-20T16:00:00+07:00",
+      "end": "2026-12-20T17:00:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sun-cg-1700",
+      "day": "sun",
+      "stage_id": "circuit-grounds",
+      "artist": "Osmosis Jones",
+      "members": [
+        "Osmosis Jones"
+      ],
+      "start": "2026-12-20T17:00:00+07:00",
+      "end": "2026-12-20T18:15:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sun-cg-1815",
+      "day": "sun",
+      "stage_id": "circuit-grounds",
+      "artist": "Roz",
+      "members": [
+        "Roz"
+      ],
+      "start": "2026-12-20T18:15:00+07:00",
+      "end": "2026-12-20T19:30:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sun-cg-1930",
+      "day": "sun",
+      "stage_id": "circuit-grounds",
+      "artist": "Hamdi",
+      "members": [
+        "Hamdi"
+      ],
+      "start": "2026-12-20T19:30:00+07:00",
+      "end": "2026-12-20T20:45:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sun-cg-2045",
+      "day": "sun",
+      "stage_id": "circuit-grounds",
+      "artist": "Sofi Tukker",
+      "members": [
+        "Sofi Tukker"
+      ],
+      "start": "2026-12-20T20:45:00+07:00",
+      "end": "2026-12-20T22:00:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sun-cg-2200",
+      "day": "sun",
+      "stage_id": "circuit-grounds",
+      "artist": "Max Styler",
+      "members": [
+        "Max Styler"
+      ],
+      "start": "2026-12-20T22:00:00+07:00",
+      "end": "2026-12-20T23:15:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sun-cg-2315",
+      "day": "sun",
+      "stage_id": "circuit-grounds",
+      "artist": "Tiësto",
+      "members": [
+        "Tiësto"
+      ],
+      "start": "2026-12-20T23:15:00+07:00",
+      "end": "2026-12-21T00:30:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sun-ng-1600",
+      "day": "sun",
+      "stage_id": "neon-garden",
+      "artist": "Mr. Sour B2B Sacha Muki",
+      "members": [
+        "Mr. Sour",
+        "Sacha Muki"
+      ],
+      "start": "2026-12-20T16:00:00+07:00",
+      "end": "2026-12-20T17:15:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sun-ng-1715",
+      "day": "sun",
+      "stage_id": "neon-garden",
+      "artist": "Fifi",
+      "members": [
+        "Fifi"
+      ],
+      "start": "2026-12-20T17:15:00+07:00",
+      "end": "2026-12-20T18:30:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sun-ng-1830",
+      "day": "sun",
+      "stage_id": "neon-garden",
+      "artist": "Dean Turnley",
+      "members": [
+        "Dean Turnley"
+      ],
+      "start": "2026-12-20T18:30:00+07:00",
+      "end": "2026-12-20T20:00:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sun-ng-2000",
+      "day": "sun",
+      "stage_id": "neon-garden",
+      "artist": "Omar+",
+      "members": [
+        "Omar+"
+      ],
+      "start": "2026-12-20T20:00:00+07:00",
+      "end": "2026-12-20T21:30:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sun-ng-2130",
+      "day": "sun",
+      "stage_id": "neon-garden",
+      "artist": "Loco Dice",
+      "members": [
+        "Loco Dice"
+      ],
+      "start": "2026-12-20T21:30:00+07:00",
+      "end": "2026-12-20T23:00:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sun-ng-2300",
+      "day": "sun",
+      "stage_id": "neon-garden",
+      "artist": "Jamie Jones",
+      "members": [
+        "Jamie Jones"
+      ],
+      "start": "2026-12-20T23:00:00+07:00",
+      "end": "2026-12-21T00:30:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sun-sb-1600",
+      "day": "sun",
+      "stage_id": "stereobloom",
+      "artist": "Sihk",
+      "members": [
+        "Sihk"
+      ],
+      "start": "2026-12-20T16:00:00+07:00",
+      "end": "2026-12-20T17:15:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sun-sb-1715",
+      "day": "sun",
+      "stage_id": "stereobloom",
+      "artist": "Anderex",
+      "members": [
+        "Anderex"
+      ],
+      "start": "2026-12-20T17:15:00+07:00",
+      "end": "2026-12-20T18:30:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sun-sb-1830",
+      "day": "sun",
+      "stage_id": "stereobloom",
+      "artist": "Coone",
+      "members": [
+        "Coone"
+      ],
+      "start": "2026-12-20T18:30:00+07:00",
+      "end": "2026-12-20T19:30:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sun-sb-1930",
+      "day": "sun",
+      "stage_id": "stereobloom",
+      "artist": "Showtek",
+      "members": [
+        "Showtek"
+      ],
+      "start": "2026-12-20T19:30:00+07:00",
+      "end": "2026-12-20T20:30:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sun-sb-2030",
+      "day": "sun",
+      "stage_id": "stereobloom",
+      "artist": "Darren Styles",
+      "members": [
+        "Darren Styles"
+      ],
+      "start": "2026-12-20T20:30:00+07:00",
+      "end": "2026-12-20T21:30:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sun-sb-2130",
+      "day": "sun",
+      "stage_id": "stereobloom",
+      "artist": "Sickmode",
+      "members": [
+        "Sickmode"
+      ],
+      "start": "2026-12-20T21:30:00+07:00",
+      "end": "2026-12-20T22:30:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sun-sb-2230",
+      "day": "sun",
+      "stage_id": "stereobloom",
+      "artist": "Da Tweekaz",
+      "members": [
+        "Da Tweekaz"
+      ],
+      "start": "2026-12-20T22:30:00+07:00",
+      "end": "2026-12-20T23:30:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sun-sb-2330",
+      "day": "sun",
+      "stage_id": "stereobloom",
+      "artist": "Lil Texas",
+      "members": [
+        "Lil Texas"
+      ],
+      "start": "2026-12-20T23:30:00+07:00",
+      "end": "2026-12-21T00:30:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sun-bj-1600",
+      "day": "sun",
+      "stage_id": "bionic-jungle",
+      "artist": "Oxyboy",
+      "members": [
+        "Oxyboy"
+      ],
+      "start": "2026-12-20T16:00:00+07:00",
+      "end": "2026-12-20T17:15:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sun-bj-1715",
+      "day": "sun",
+      "stage_id": "bionic-jungle",
+      "artist": "Genji",
+      "members": [
+        "Genji"
+      ],
+      "start": "2026-12-20T17:15:00+07:00",
+      "end": "2026-12-20T18:30:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sun-bj-1830",
+      "day": "sun",
+      "stage_id": "bionic-jungle",
+      "artist": "Bella Claxton B2B Kyle",
+      "members": [
+        "Bella Claxton",
+        "Kyle"
+      ],
+      "start": "2026-12-20T18:30:00+07:00",
+      "end": "2026-12-20T20:00:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sun-bj-2000",
+      "day": "sun",
+      "stage_id": "bionic-jungle",
+      "artist": "Quest",
+      "members": [
+        "Quest"
+      ],
+      "start": "2026-12-20T20:00:00+07:00",
+      "end": "2026-12-20T21:30:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sun-bj-2130",
+      "day": "sun",
+      "stage_id": "bionic-jungle",
+      "artist": "Noise Mafia B2B Supergloss",
+      "members": [
+        "Noise Mafia",
+        "Supergloss"
+      ],
+      "start": "2026-12-20T21:30:00+07:00",
+      "end": "2026-12-20T23:00:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sun-bj-2300",
+      "day": "sun",
+      "stage_id": "bionic-jungle",
+      "artist": "Clara Cuve",
+      "members": [
+        "Clara Cuve"
+      ],
+      "start": "2026-12-20T23:00:00+07:00",
+      "end": "2026-12-21T00:30:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sun-bb-1600",
+      "day": "sun",
+      "stage_id": "boombox",
+      "artist": "Sweetheart",
+      "members": [
+        "Sweetheart"
+      ],
+      "start": "2026-12-20T16:00:00+07:00",
+      "end": "2026-12-20T17:15:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sun-bb-1715",
+      "day": "sun",
+      "stage_id": "boombox",
+      "artist": "Nobiblack",
+      "members": [
+        "Nobiblack"
+      ],
+      "start": "2026-12-20T17:15:00+07:00",
+      "end": "2026-12-20T18:30:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sun-bb-1830",
+      "day": "sun",
+      "stage_id": "boombox",
+      "artist": "Jojoh",
+      "members": [
+        "Jojoh"
+      ],
+      "start": "2026-12-20T18:30:00+07:00",
+      "end": "2026-12-20T19:30:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sun-bb-1930",
+      "day": "sun",
+      "stage_id": "boombox",
+      "artist": "Karlie",
+      "members": [
+        "Karlie"
+      ],
+      "start": "2026-12-20T19:30:00+07:00",
+      "end": "2026-12-20T20:30:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sun-bb-2030",
+      "day": "sun",
+      "stage_id": "boombox",
+      "artist": "Yao",
+      "members": [
+        "Yao"
+      ],
+      "start": "2026-12-20T20:30:00+07:00",
+      "end": "2026-12-20T21:30:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sun-bb-2130",
+      "day": "sun",
+      "stage_id": "boombox",
+      "artist": "Thanawisut",
+      "members": [
+        "Thanawisut"
+      ],
+      "start": "2026-12-20T21:30:00+07:00",
+      "end": "2026-12-20T22:30:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sun-bb-2230",
+      "day": "sun",
+      "stage_id": "boombox",
+      "artist": "Anti Headliner",
+      "members": [
+        "Anti Headliner"
+      ],
+      "start": "2026-12-20T22:30:00+07:00",
+      "end": "2026-12-20T23:30:00+07:00",
+      "end_is_estimated": false
+    },
+    {
+      "id": "sun-bb-2330",
+      "day": "sun",
+      "stage_id": "boombox",
+      "artist": "Brenda",
+      "members": [
+        "Brenda"
+      ],
+      "start": "2026-12-20T23:30:00+07:00",
+      "end": "2026-12-21T00:30:00+07:00",
+      "end_is_estimated": false
+    }
+  ]
+}

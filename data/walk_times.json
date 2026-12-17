@@ -1,0 +1,12 @@
+{
+  "note": "PLACEHOLDER estimates (no festival map yet). Crowd-adjusted minutes, symmetric. Replace from the map or edit in admin.",
+  "estimated": true,
+  "minutes": {
+    "kinetic-field":   {"circuit-grounds": 10, "neon-garden": 8,  "stereobloom": 9,  "bionic-jungle": 11, "boombox": 7},
+    "circuit-grounds": {"kinetic-field": 10,   "neon-garden": 9,  "stereobloom": 8,  "bionic-jungle": 7,  "boombox": 10},
+    "neon-garden":     {"kinetic-field": 8,    "circuit-grounds": 9, "stereobloom": 6, "bionic-jungle": 9, "boombox": 8},
+    "stereobloom":     {"kinetic-field": 9,    "circuit-grounds": 8, "neon-garden": 6, "bionic-jungle": 7, "boombox": 9},
+    "bionic-jungle":   {"kinetic-field": 11,   "circuit-grounds": 7, "neon-garden": 9, "stereobloom": 7, "boombox": 11},
+    "boombox":         {"kinetic-field": 7,    "circuit-grounds": 10, "neon-garden": 8, "stereobloom": 9, "bionic-jungle": 11}
+  }
+}
