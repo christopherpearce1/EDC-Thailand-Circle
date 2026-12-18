@@ -47,7 +47,7 @@ export async function verifyAct(name: string, tags: string[]): Promise<{ row: Ve
   if (!cands.length) return { row: none, confidence: "high", reason: "No catalogue entries with this name" };
   const pick = await aiJson<{ source: string; track_id: number; confidence: string; reason: string }>({
     route: "verify_clip", system: SYSTEM, schema: SCHEMA, maxTokens: 2000, timeoutMs: 60_000,
-    prompt: `Act: ${name}\nOur genre tags: ${tags.join(", ")}\nCandidates:\n${JSON.stringify(cands)}`,
+    prompt: `Act: ${name}\nPerformers in this act (any of them is fine): ${searchNames(name).join(", ")}\nOur genre tags: ${tags.join(", ")}\nCandidates:\n${JSON.stringify(cands)}`,
   });
   if (pick.source === "none" || pick.confidence === "low") return { row: none, confidence: pick.confidence, reason: pick.reason };
   if (pick.source === "deezer") {
