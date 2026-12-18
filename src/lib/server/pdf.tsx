@@ -1,6 +1,6 @@
 import "server-only";
 import path from "path";
-import { Document, Font, Page, Text, View, StyleSheet, renderToBuffer } from "@react-pdf/renderer";
+import { Document, Font, Image, Page, Text, View, StyleSheet, renderToBuffer } from "@react-pdf/renderer";
 import { DAY_DATE, hhmm, type Day } from "../days";
 import { aloneStretches, whereAt, type MemberPlan } from "../friends";
 import type { PlanVersionRow } from "./view";
@@ -34,8 +34,8 @@ export interface PdfInput {
 }
 
 const L = {
-  en: { day: { fri: "FRIDAY", sat: "SATURDAY", sun: "SUNDAY" }, plan: "Plan", walk: "Walk to", min: "min", brk: "BREAK", partial: "partial", must: "MUST-SEE", leave: "Leave", toCatch: "to catch", meet: "Meet-up", friends: "Where your friends are", splits: "Split & regroup", walkT: "Walk times (min)", safety: "Safety", lostT: "If you get lost", poi: "Medical, water & lockers", phones: "Friends' phones", gen: "Generated", footer: "Set times may change; check stage screens.", alone: "alone", est: "estimated", none: "Not set yet", version: "v" },
-  th: { day: { fri: "วันศุกร์", sat: "วันเสาร์", sun: "วันอาทิตย์" }, plan: "แผน", walk: "เดินไป", min: "นาที", brk: "พัก", partial: "บางส่วน", must: "ต้องดู", leave: "ออกจาก", toCatch: "เพื่อไปทัน", meet: "จุดนัดพบ", friends: "เพื่อนอยู่ที่ไหน", splits: "จุดแยกและรวมกลุ่ม", walkT: "เวลาเดิน (นาที)", safety: "ความปลอดภัย", lostT: "ถ้าพลัดหลง", poi: "ปฐมพยาบาล น้ำ และล็อกเกอร์", phones: "เบอร์เพื่อน", gen: "สร้างเมื่อ", footer: "เวลาอาจเปลี่ยน โปรดดูจอที่เวที", alone: "คนเดียว", est: "ค่าประมาณ", none: "ยังไม่ได้ตั้ง", version: "v" },
+  en: { day: { fri: "FRIDAY", sat: "SATURDAY", sun: "SUNDAY" }, plan: "Plan", walk: "Walk to", min: "min", brk: "BREAK", partial: "partial", must: "MUST-SEE", leave: "Leave", toCatch: "to catch", meet: "Meet-up", friends: "Where your friends are", splits: "Split & regroup", walkT: "Walk times (min)", safety: "Safety", lostT: "If you get lost", poi: "Medical, water & lockers", phones: "Friends' phones", gen: "Generated", footer: "Set times may change; check stage screens.", alone: "alone", est: "estimated", none: "Not set yet", version: "v", map: "Festival map", mapNote: "Zoom in on this page. Neon Garden isn't on the official map yet (we assume it's by Pixel Forest)." },
+  th: { day: { fri: "วันศุกร์", sat: "วันเสาร์", sun: "วันอาทิตย์" }, plan: "แผน", walk: "เดินไป", min: "นาที", brk: "พัก", partial: "บางส่วน", must: "ต้องดู", leave: "ออกจาก", toCatch: "เพื่อไปทัน", meet: "จุดนัดพบ", friends: "เพื่อนอยู่ที่ไหน", splits: "จุดแยกและรวมกลุ่ม", walkT: "เวลาเดิน (นาที)", safety: "ความปลอดภัย", lostT: "ถ้าพลัดหลง", poi: "ปฐมพยาบาล น้ำ และล็อกเกอร์", phones: "เบอร์เพื่อน", gen: "สร้างเมื่อ", footer: "เวลาอาจเปลี่ยน โปรดดูจอที่เวที", alone: "คนเดียว", est: "ค่าประมาณ", none: "ยังไม่ได้ตั้ง", version: "v", map: "แผนที่งาน", mapNote: "ซูมเข้าดูได้ แผนที่ทางการยังไม่มี Neon Garden (คาดว่าอยู่แถว Pixel Forest)" },
 };
 
 const abbr = (name: string) => { const w = name.split(/\s+/); return (w.length === 1 ? name.slice(0, 2) : w.map((x) => x[0]).join("")).toUpperCase().slice(0, 3); };
@@ -148,5 +148,13 @@ export async function renderPlanPdf(inp: PdfInput): Promise<Buffer> {
     </Page>
   );
 
-  return renderToBuffer(<Document title={`EDC Circle – ${inp.me.nickname}`} author="EDC Circle">{pages}{safety}</Document>);
+  const map = (
+    <Page key="map" size={size} style={st.page}>
+      <Text style={st.h1}>{tx.map}</Text>
+      <Image src={path.join(process.cwd(), "src/assets/festival-map.jpg")} style={{ width: "100%", objectFit: "contain", marginTop: 6 }} />
+      <Text style={[st.muted, { marginTop: 6 }]}>{tx.mapNote}</Text>
+      <Footer />
+    </Page>
+  );
+  return renderToBuffer(<Document title={`EDC Circle – ${inp.me.nickname}`} author="EDC Circle">{pages}{map}{safety}</Document>);
 }
