@@ -1,12 +1,48 @@
 {
-  "note": "PLACEHOLDER estimates (no festival map yet). Crowd-adjusted minutes, symmetric. Replace from the map or edit in admin.",
-  "estimated": true,
-  "minutes": {
-    "kinetic-field":   {"circuit-grounds": 10, "neon-garden": 8,  "stereobloom": 9,  "bionic-jungle": 11, "boombox": 7},
-    "circuit-grounds": {"kinetic-field": 10,   "neon-garden": 9,  "stereobloom": 8,  "bionic-jungle": 7,  "boombox": 10},
-    "neon-garden":     {"kinetic-field": 8,    "circuit-grounds": 9, "stereobloom": 6, "bionic-jungle": 9, "boombox": 8},
-    "stereobloom":     {"kinetic-field": 9,    "circuit-grounds": 8, "neon-garden": 6, "bionic-jungle": 7, "boombox": 9},
-    "bionic-jungle":   {"kinetic-field": 11,   "circuit-grounds": 7, "neon-garden": 9, "stereobloom": 7, "boombox": 11},
-    "boombox":         {"kinetic-field": 7,    "circuit-grounds": 10, "neon-garden": 8, "stereobloom": 9, "bionic-jungle": 11}
+ "note": "Estimated from the official EDC Thailand 2026 festival map (Rhythm Park, Phuket; map from the Jan 2026 edition). Neon Garden isn't on that map; placed at the Pixel Forest area as a guess. Crowd-adjusted minutes, symmetric.",
+ "estimated": true,
+ "minutes": {
+  "kinetic-field": {
+   "bionic-jungle": 13,
+   "circuit-grounds": 14,
+   "boombox": 9,
+   "stereobloom": 13,
+   "neon-garden": 13
+  },
+  "bionic-jungle": {
+   "kinetic-field": 13,
+   "circuit-grounds": 7,
+   "boombox": 7,
+   "stereobloom": 11,
+   "neon-garden": 8
+  },
+  "circuit-grounds": {
+   "kinetic-field": 14,
+   "bionic-jungle": 7,
+   "boombox": 8,
+   "stereobloom": 10,
+   "neon-garden": 5
+  },
+  "boombox": {
+   "kinetic-field": 9,
+   "bionic-jungle": 7,
+   "circuit-grounds": 8,
+   "stereobloom": 8,
+   "neon-garden": 7
+  },
+  "stereobloom": {
+   "kinetic-field": 13,
+   "bionic-jungle": 11,
+   "circuit-grounds": 10,
+   "boombox": 8,
+   "neon-garden": 7
+  },
+  "neon-garden": {
+   "kinetic-field": 13,
+   "bionic-jungle": 8,
+   "circuit-grounds": 5,
+   "boombox": 7,
+   "stereobloom": 7
   }
+ }
 }
