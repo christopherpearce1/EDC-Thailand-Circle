@@ -3,7 +3,8 @@ import Link from "next/link";
 import { useMemo } from "react";
 import { Shell, Avatar, DayTabs } from "@/components/Shell";
 import { Timeline } from "@/components/Timeline";
-import { useLocale, useMe, useT } from "@/components/ctx";
+import { useAudio, useLocale, useMe, useT } from "@/components/ctx";
+import { Icon } from "@/components/Icon";
 import { api, usePoll } from "@/lib/client";
 import { useDay } from "@/lib/useDay";
 import { hhmm } from "@/lib/days";
@@ -11,7 +12,7 @@ import { KIND_ORDER, type PlansData } from "@/lib/planView";
 import type { LineupData } from "@/lib/types";
 
 export default function Plans() {
-  const t = useT(); const l = useLocale(); const { data: me, reload: reloadMe } = useMe();
+  const t = useT(); const l = useLocale(); const { data: me, reload: reloadMe } = useMe(); const audio = useAudio();
   const [day, setDay] = useDay();
   const { data, reload } = usePoll<PlansData>(me ? `/api/plans?day=${day}` : null, 15000);
   const { data: lu } = usePoll<LineupData>(me ? "/api/lineup" : null, 0);
@@ -58,6 +59,8 @@ export default function Plans() {
               </div>
               <div className="flex items-center gap-1 mb-2 text-xs text-muted">{t("whoPicked")}: <span className="flex -space-x-1">{pickers.map((m) => <Avatar key={m.id} name={m.nickname} color={m.avatar_color} size={20} />)}</span></div>
               <p className="text-sm text-muted mb-3"><b className="text-white">{t("explanation")}:</b> {l === "th" ? p.explanation_th : p.explanation_en}</p>
+              <button onClick={() => audio.playList(label(p), p.items.filter((i) => i.type === "set").map((i) => sets.get((i as { set_id: string }).set_id)?.artist).filter((x): x is string => !!x))}
+                className="btn btn-ghost w-full !min-h-11 text-sm mb-3"><span className="inline-flex items-center gap-2"><Icon name="playlist" size={20} />{t("playPlan")}</span></button>
               <Timeline plan={p} sets={sets} stages={stages} mustSeeBy={mustSeeBy} />
               <button disabled={mine} onClick={() => pick(p.kind)} className={`btn w-full mt-3 ${mine ? "btn-yellow" : "btn-primary"}`}>{mine ? `✓ ${t("picked")}` : t("pickPlan")}</button>
             </section>

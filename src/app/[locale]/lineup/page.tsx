@@ -48,6 +48,12 @@ export default function Lineup() {
         </select>
         <button onClick={() => setFriendsOnly((x) => !x)} className={`chip whitespace-nowrap ${friendsOnly ? "!bg-purple" : ""}`}>♥ {t("likedByFriends")}</button>
       </div>
+      <div className="flex gap-2 mb-3">
+        <button onClick={() => { const mineSets = (data?.sets ?? []).filter((s) => s.day === day && mine.has(s.id)).sort((a, b) => Date.parse(a.start_at) - Date.parse(b.start_at)); audio.playList(t("playlistMine"), mineSets.map((s) => s.artist)); }}
+          disabled={!(data?.sets ?? []).some((s) => s.day === day && mine.has(s.id))} className="btn btn-primary flex-1 !min-h-11 text-sm disabled:opacity-40"><span className="inline-flex items-center gap-2"><Icon name="playlist" size={20} />{t("playMyLikes")}</span></button>
+        <button onClick={() => audio.playList(t("playlistDay", { day: day.toUpperCase() }), rows.slice().sort((a, b) => Date.parse(a.start_at) - Date.parse(b.start_at)).map((s) => s.artist))}
+          className="btn btn-ghost flex-1 !min-h-11 text-sm"><span className="inline-flex items-center gap-2"><Icon name="play" size={18} />{t("playAllDay")}</span></button>
+      </div>
       {!data && <p className="text-muted">…</p>}
       <ul className="space-y-2">
         {rows.map((s) => {

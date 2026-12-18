@@ -13,12 +13,15 @@ export const GET = handle(async (req) => {
   if (row?.preview_url && (row.preview_override || fresh)) return Response.json(row);
   const recent = row && Date.now() - Date.parse(row.updated_at) < 12 * 3600_000;
   if (recent && row.preview_source === "none") return Response.json({ preview_url: null }); // known miss, don't search again yet
+  const verified = row?.preview_source?.endsWith(":v");
+  if (verified && !row?.preview_source?.startsWith("deezer:")) return Response.json(row?.preview_url ? row : { preview_url: null }); // verified iTunes clip or verified "no clip"
   const now = new Date().toISOString();
   const refreshed = await refreshDeezer(row?.preview_source ?? null);
   if (refreshed && row) {
     await db().from("artists").update({ preview_url: refreshed, updated_at: now }).eq("name", name);
     return Response.json({ ...row, preview_url: refreshed });
   }
+  if (verified) return Response.json(row); // verified Deezer track whose link couldn't be refreshed right now: never fall back to a fresh search
   const found = await findClip(name);
   await db().from("artists").upsert({ name, ...(found ?? { preview_url: null, preview_track: null, preview_source: "none" }), updated_at: now }, { onConflict: "name" });
   return Response.json(found ?? { preview_url: null });

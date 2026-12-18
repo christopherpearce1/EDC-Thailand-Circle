@@ -64,7 +64,7 @@ export async function findClip(name: string): Promise<Clip | null> {
 
 // Deezer links expire after ~15 min; once we know the right track, refreshing it is one call.
 export async function refreshDeezer(source: string | null): Promise<string | null> {
-  const id = source?.match(/^deezer:(\d+)$/)?.[1];
+  const id = source?.match(/^deezer:(\d+)(?::v)?$/)?.[1];
   if (!id) return null;
   const t = await get(`https://api.deezer.com/track/${id}`).catch(() => null);
   return t?.preview || null;

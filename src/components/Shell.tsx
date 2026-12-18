@@ -17,7 +17,7 @@ const NAV: { href: string; key: keyof Dict; icon: string }[] = [
 
 export function Shell({ children, banner = true, player = true }: { children: React.ReactNode; banner?: boolean; player?: boolean }) {
   const l = useLocale(); const t = useT(); const path = usePathname(); const { data } = useMe();
-  const { playing, paused, track, loading, toggle, stop } = useAudio();
+  const { playing, paused, track, loading, toggle, stop, queue, next, prev } = useAudio();
   const router = useRouter();
   useEffect(() => { if (!getToken()) router.replace(`/${l}`); }, [l, router]);
   const other = l === "en" ? "th" : "en";
@@ -43,7 +43,9 @@ export function Shell({ children, banner = true, player = true }: { children: Re
             <button onClick={toggle} className="tap w-12 h-12 rounded-full bg-white text-bg text-xl font-bold flex items-center justify-center" aria-label={paused ? "play" : "pause"}>
               <Icon name={loading === playing ? "spinner" : paused ? "play" : "pause"} size={24} />
             </button>
-            <button onClick={toggle} className="flex-1 min-w-0 text-left text-sm"><b className="block truncate">{playing}</b><span className="block truncate text-xs opacity-80">{track ?? (loading ? "Loading…" : "No preview found")}</span></button>
+            {queue && <button onClick={prev} disabled={queue.index === 0} className="tap opacity-90 disabled:opacity-30" aria-label="previous"><Icon name="prev" size={22} /></button>}
+            <button onClick={toggle} className="flex-1 min-w-0 text-left text-sm"><b className="block truncate">{playing}</b><span className="block truncate text-xs opacity-80">{queue ? `${queue.title} · ${queue.index + 1}/${queue.items.length} · ` : ""}{track ?? (loading ? "Loading…" : "No preview found")}</span></button>
+            {queue && <button onClick={next} className="tap opacity-90" aria-label="next"><Icon name="next" size={22} /></button>}
             <button onClick={stop} className="tap text-lg opacity-80" aria-label="close"><Icon name="close" size={20} /></button>
           </div>
         </div>

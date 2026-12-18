@@ -188,6 +188,23 @@ async function explainPlan(circleId: string, day: Day, p: Problem, items: PlanIt
   return { en: r.explanation_en, th: r.explanation_th };
 }
 
+/** Short, punchy "why this plan": the vibe, the style of music and the stages you'll be at. */
+async function pitchPlan(circleId: string, day: Day, label: string, items: PlanItem[], sets: SetRow[]): Promise<{ en: string; th: string }> {
+  const byId = new Map(sets.map((s) => [s.id, s]));
+  const setItems = items.filter((i): i is Extract<PlanItem, { type: "set" }> => i.type === "set");
+  const artists = [...new Set(setItems.map((i) => byId.get(i.setId)?.artist).filter(Boolean))] as string[];
+  const tags = artists.length ? ((await db().from("artists").select("name,genre_tags").in("name", artists)).data ?? []) as { name: string; genre_tags: string[] }[] : [];
+  const tagBy = new Map(tags.map((t) => [t.name, t.genre_tags ?? []]));
+  const lines = setItems.map((i) => `${fmt(day, i.arrive)} ${byId.get(i.setId)?.artist} @ ${i.stageId} [${(tagBy.get(byId.get(i.setId)?.artist ?? "") ?? []).join(", ")}]`);
+  const r = await aiJson<{ explanation_en: string; explanation_th: string }>({
+    route: "pitch", circleId, effort: "low", maxTokens: 1500, timeoutMs: 45_000,
+    system: `You write the one-line pitch for a festival plan shown to a group of friends at EDC Thailand. Max 25 words, punchy and fun, like a flyer: sum up the vibe, the style of music and the stages they'll be at, and name 1-2 headline acts. No trade-offs, no friend names, no times, no numbers or scores. Thai version in natural, casual Thai of similar length; never translate artist or stage names. Stage names: ${STAGE_NAMES}`,
+    prompt: `Plan name: ${label}\nSets:\n${lines.join("\n")}`,
+    schema: { type: "object", properties: { explanation_en: { type: "string" }, explanation_th: { type: "string" } }, required: ["explanation_en", "explanation_th"] },
+  });
+  return { en: r.explanation_en, th: r.explanation_th };
+}
+
 /* ---------- Deterministic text ---------- */
 
 function fallbackExplanation(day: Day, p: Problem, items: PlanItem[], sets: SetRow[]): { en: string; th: string } {
@@ -236,7 +253,7 @@ export async function recomputeDay(circleId: string, day: Day, opts: { now?: Dat
     const label = kind === "combined" ? { en: "Combined", th: "รวมทุกคน" } : clusters.labels[kind === "cluster_a" ? 0 : 1];
     const inputHash = sha({ kind, s: p.sets.map((s) => [s.id, s.stageId, s.start, s.end, s.interest, s.mustSeeBy]), walk }) + "|" + clusters.hash;
     const prevRow = (await db().from("plan_versions").select("*").eq("circle_id", circleId).eq("day", day).eq("kind", kind).is("owner_member_id", null).order("version", { ascending: false }).limit(1).maybeSingle()).data;
-    if (prevRow && prevRow.input_hash === inputHash && prevRow.label_en === label.en && !opts.force) return { kind, changed: false, source: "cache", version: prevRow.version };
+    if (prevRow && prevRow.input_hash === inputHash && prevRow.label_en === label.en && (prevRow.explanation_en?.length ?? 0) <= 200 && !opts.force) return { kind, changed: false, source: "cache", version: prevRow.version };
     if (prevRow && now >= p.close) return { kind, changed: false, source: "locked", version: prevRow.version };
 
     const prevItems = prevRow ? fromStored(prevRow.items) : null;
@@ -260,15 +277,20 @@ export async function recomputeDay(circleId: string, day: Day, opts: { now?: Dat
     if (prevItems && !upgradeExplanation && !validatePlan(p, prevItems, { frozenBefore }).length && scorePlan(p, items) <= scorePlan(p, prevItems) * (1 + PLANNER.STABILITY_GAIN)) {
       items = prevItems; source = "kept"; text = { en: prevRow!.explanation_en, th: prevRow!.explanation_th };
     }
+    // The card shows a short pitch (vibe, style, stages), not the planner's trade-off reasoning.
+    if (aiEnabled() && items.some((i) => i.type === "set") && (source !== "kept" || (text?.en.length ?? 0) > 200)) {
+      const pitch = await pitchPlan(circleId, day, label.en, items, sets).catch((e) => { console.warn("pitch failed", e); return null; });
+      if (pitch) { text = pitch; if (source === "kept") source = "kept+pitch"; }
+    }
     text ??= fallbackExplanation(day, p, items, sets);
-    const changed = !prevItems || JSON.stringify(prevItems) !== JSON.stringify(items) || prevRow?.label_en !== label.en || (upgradeExplanation && source !== "kept");
+    const changed = !prevItems || JSON.stringify(prevItems) !== JSON.stringify(items) || prevRow?.label_en !== label.en || (upgradeExplanation && source !== "kept") || source === "kept+pitch";
     const version = (prevRow?.version ?? 0) + (changed ? 1 : 0);
     if (!changed) {
       await db().from("plan_versions").update({ input_hash: inputHash }).eq("id", prevRow!.id);
       return { kind, changed: false, source, version };
     }
     const diff = diffSummary(prevItems, items, sets);
-    const explEn = clusters.clean || kind === "combined" ? text.en : `${text.en} (Your group's taste doesn't split cleanly into two styles yet, so this plan overlaps a lot with the others.)`;
+    const explEn = text.en;
     must(await db().from("plan_versions").insert({
       circle_id: circleId, day, kind, version, label_en: label.en, label_th: label.th,
       items: toStored(items), notices: deriveNotices(p, items).map((n) => ({ ...n, ...(n.kind === "walk" ? { depart: toIso(n.depart) } : { at: toIso(n.at) }) })),

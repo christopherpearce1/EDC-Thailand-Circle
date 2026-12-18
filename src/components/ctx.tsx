@@ -24,10 +24,13 @@ export const useMe = () => useContext(MeCtx);
 /* ---------- audio ---------- */
 interface AudioState {
   playing: string | null; paused: boolean; track: string | null; loading: string | null; muted: boolean;
-  play: (artist: string) => void; toggle: () => void; stop: () => void; setMuted: (m: boolean) => void; prefetch: (artists: string[]) => void;
+  play: (artist: string, fromQueue?: boolean) => void; toggle: () => void; stop: () => void; setMuted: (m: boolean) => void; prefetch: (artists: string[]) => void;
   prime: (rows: { name: string; preview_url: string | null; preview_track: string | null }[]) => void;
+  /** Playlist: plays clips back to back, skipping acts with no clip. */
+  queue: { title: string; items: string[]; index: number } | null;
+  playList: (title: string, artists: string[], startAt?: number) => void; next: () => void; prev: () => void;
 }
-const AudioCtx = createContext<AudioState>({ playing: null, paused: false, track: null, loading: null, muted: false, play: () => {}, toggle: () => {}, stop: () => {}, setMuted: () => {}, prefetch: () => {}, prime: () => {} });
+const AudioCtx = createContext<AudioState>({ playing: null, paused: false, track: null, loading: null, muted: false, play: () => {}, toggle: () => {}, stop: () => {}, setMuted: () => {}, prefetch: () => {}, prime: () => {}, queue: null, playList: () => {}, next: () => {}, prev: () => {} });
 export const useAudio = () => useContext(AudioCtx);
 type Preview = { url: string | null; track: string | null; exp: number };
 
@@ -50,12 +53,15 @@ export function Providers({ locale, children, needMember = false }: { locale: Lo
   const [loading, setLoading] = useState<string | null>(null);
   const [track, setTrack] = useState<string | null>(null);
   const [muted, setMutedState] = useState(false);
+  const [queue, setQueue] = useState<{ title: string; items: string[]; index: number } | null>(null);
+  const queueRef = useRef<typeof queue>(null);
+  const advance = useRef<(dir: 1 | -1) => void>(() => {});
   useEffect(() => { setMutedState(localStorage.getItem("edc_muted") === "1"); }, []);
 
   const getEl = () => {
     if (!audio.current) {
       const a = new Audio(); a.preload = "auto";
-      a.onended = () => { setPaused(true); };
+      a.onended = () => { if (queueRef.current) advance.current(1); else setPaused(true); };
       a.onpause = () => setPaused(true);
       a.onplay = () => setPaused(false);
       audio.current = a;
@@ -82,19 +88,20 @@ export function Providers({ locale, children, needMember = false }: { locale: Lo
   }, []);
   const prefetch = useCallback((artists: string[]) => { for (const a of artists) fetchPreview(a); }, [fetchPreview]);
 
-  const stop = useCallback(() => { audio.current?.pause(); current.current = null; setPlaying(null); setPaused(false); }, []);
+  const stop = useCallback(() => { audio.current?.pause(); current.current = null; queueRef.current = null; setQueue(null); setPlaying(null); setPaused(false); }, []);
   const toggle = useCallback(() => {
     const a = audio.current; if (!a || !current.current) return;
     if (a.paused) a.play().catch(() => {}); else a.pause();
   }, []);
-  const play = useCallback((artist: string) => {
+  const play = useCallback((artist: string, fromQueue = false) => {
     const a = getEl();
-    if (current.current === artist) { toggle(); return; }
+    if (!fromQueue && queueRef.current) { queueRef.current = null; setQueue(null); } // tapping a single act leaves the playlist
+    if (current.current === artist && !fromQueue) { toggle(); return; }
     current.current = artist; setPlaying(artist); setTrack(null);
     const start = (v: Preview) => {
       if (current.current !== artist) return;
       setLoading(null);
-      if (!v.url) { setTrack(null); setPaused(true); return; }
+      if (!v.url) { setTrack(null); if (queueRef.current) { advance.current(1); return; } setPaused(true); return; }
       a.src = v.url; setTrack(v.track);
       a.play().catch(() => setPaused(true));
     };
@@ -105,12 +112,35 @@ export function Providers({ locale, children, needMember = false }: { locale: Lo
     setLoading(artist);
     fetchPreview(artist).then(start);
   }, [fetchPreview, toggle]);
+  const goTo = useCallback((index: number, dir: 1 | -1) => {
+    const q = queueRef.current; if (!q) return;
+    // Skip acts already known to have no clip (bounded so an all-empty list stops).
+    let i = index;
+    for (let n = 0; n < q.items.length && i >= 0 && i < q.items.length; n++, i += dir) {
+      const c = cache.current.get(q.items[i]);
+      if (!(fresh(c) && !c.url)) break;
+    }
+    if (i < 0 || i >= q.items.length) { stop(); return; }
+    const nq = { ...q, index: i }; queueRef.current = nq; setQueue(nq);
+    prefetch(q.items.slice(i + 1, i + 4));
+    play(q.items[i], true);
+  }, [play, prefetch, stop]);
+  advance.current = (dir) => { const q = queueRef.current; if (q) goTo(q.index + dir, dir); };
+  const playList = useCallback((title: string, artists: string[], startAt = 0) => {
+    const items = [...new Set(artists)];
+    if (!items.length) return;
+    queueRef.current = { title, items, index: startAt }; setQueue(queueRef.current);
+    current.current = null;
+    goTo(startAt, 1);
+  }, [goTo]);
+  const next = useCallback(() => advance.current(1), []);
+  const prev = useCallback(() => advance.current(-1), []);
   const setMuted = useCallback((m: boolean) => { setMutedState(m); localStorage.setItem("edc_muted", m ? "1" : "0"); if (m) audio.current?.pause(); }, []);
 
   return (
     <LocaleCtx.Provider value={locale}>
       <MeCtx.Provider value={{ data: me, reload }}>
-        <AudioCtx.Provider value={{ playing, paused, track, loading, muted, play, toggle, stop, setMuted, prefetch, prime }}>{children}</AudioCtx.Provider>
+        <AudioCtx.Provider value={{ playing, paused, track, loading, muted, play, toggle, stop, setMuted, prefetch, prime, queue, playList, next, prev }}>{children}</AudioCtx.Provider>
       </MeCtx.Provider>
     </LocaleCtx.Provider>
   );
