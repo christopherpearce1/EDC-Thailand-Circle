@@ -9,5 +9,6 @@ export interface PlansData {
   splits: { at: number; groups: { stage: string; who: string[] }[] }[];
   memberPlans: MemberPlan[]; open: number; close: number;
   lastDownload: { plan_version: number; downloaded_at: string } | null; stale: boolean;
+  votes?: Record<string, number>; alts?: Record<string, { set_id: string; votes: number }[]>;
 }
 export const KIND_ORDER = ["combined", "cluster_a", "cluster_b", "personal"];

@@ -29,7 +29,7 @@ export const GET = handle(async (req) => {
   ]);
   const mustSeeBy: Record<string, string[]> = {};
   for (const p of must(prefs) as unknown as { set_id: string; members: { nickname: string } }[]) (mustSeeBy[p.set_id] ??= []).push(p.members.nickname);
-  const pdfDays: PdfDay[] = views.filter((v) => v.myPlan).map((v) => ({ day: v.day, plan: v.myPlan!, memberPlans: v.memberPlans, open: v.open, close: v.close, splits: v.splits, mustSeeBy }));
+  const pdfDays: PdfDay[] = views.filter((v) => v.myPlan).map((v) => ({ day: v.day, plan: v.myPlan!, memberPlans: v.memberPlans, open: v.open, close: v.close, splits: v.splits, mustSeeBy, votes: v.votes, alts: v.alts }));
   if (!pdfDays.length) throw new HttpError(409, "No plans yet. Open the Plans tab first.");
   const c = must(circle) as { name: string; meetup_spots: Record<string, { place: string; time: string; note?: string }>; lost_protocol_en: string; lost_protocol_th: string };
   const walkMeta = await import("../../../../data/walk_times.json");

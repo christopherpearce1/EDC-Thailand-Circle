@@ -22,6 +22,7 @@ export interface PdfDay {
   day: Day; plan: PlanVersionRow; memberPlans: MemberPlan[]; open: number; close: number;
   splits: { at: number; groups: { stage: string; who: string[] }[] }[];
   mustSeeBy: Record<string, string[]>;
+  votes?: Record<string, number>; alts?: Record<string, { set_id: string; votes: number }[]>;
 }
 export interface PdfInput {
   locale: Locale; theme: "dark" | "light"; me: { id: string; nickname: string };
@@ -34,8 +35,8 @@ export interface PdfInput {
 }
 
 const L = {
-  en: { day: { fri: "FRIDAY", sat: "SATURDAY", sun: "SUNDAY" }, plan: "Plan", walk: "Walk to", min: "min", brk: "BREAK", partial: "partial", must: "MUST-SEE", leave: "Leave", toCatch: "to catch", meet: "Meet-up", friends: "Where your friends are", splits: "Split & regroup", walkT: "Walk times (min)", safety: "Safety", lostT: "If you get lost", poi: "Medical, water & lockers", phones: "Friends' phones", gen: "Generated", footer: "Set times may change; check stage screens.", alone: "alone", est: "estimated", none: "Not set yet", version: "v", map: "Festival map", mapNote: "Zoom in on this page. Neon Garden isn't on the official map yet (we assume it's by Pixel Forest)." },
-  th: { day: { fri: "วันศุกร์", sat: "วันเสาร์", sun: "วันอาทิตย์" }, plan: "แผน", walk: "เดินไป", min: "นาที", brk: "พัก", partial: "บางส่วน", must: "ต้องดู", leave: "ออกจาก", toCatch: "เพื่อไปทัน", meet: "จุดนัดพบ", friends: "เพื่อนอยู่ที่ไหน", splits: "จุดแยกและรวมกลุ่ม", walkT: "เวลาเดิน (นาที)", safety: "ความปลอดภัย", lostT: "ถ้าพลัดหลง", poi: "ปฐมพยาบาล น้ำ และล็อกเกอร์", phones: "เบอร์เพื่อน", gen: "สร้างเมื่อ", footer: "เวลาอาจเปลี่ยน โปรดดูจอที่เวที", alone: "คนเดียว", est: "ค่าประมาณ", none: "ยังไม่ได้ตั้ง", version: "v", map: "แผนที่งาน", mapNote: "ซูมเข้าดูได้ แผนที่ทางการยังไม่มี Neon Garden (คาดว่าอยู่แถว Pixel Forest)" },
+  en: { day: { fri: "FRIDAY", sat: "SATURDAY", sun: "SUNDAY" }, plan: "Plan", walk: "Walk to", min: "min", brk: "BREAK", partial: "partial", must: "MUST-SEE", leave: "Leave", toCatch: "to catch", meet: "Meet-up", friends: "Where your friends are", splits: "Split & regroup", walkT: "Walk times (min)", safety: "Safety", lostT: "If you get lost", poi: "Medical, water & lockers", phones: "Friends' phones", gen: "Generated", footer: "Set times may change; check stage screens.", alone: "alone", est: "estimated", none: "Not set yet", version: "v", votes: "votes", or: "OR", map: "Festival map", mapNote: "Zoom in on this page. Neon Garden isn't on the official map yet (we assume it's by Pixel Forest)." },
+  th: { day: { fri: "วันศุกร์", sat: "วันเสาร์", sun: "วันอาทิตย์" }, plan: "แผน", walk: "เดินไป", min: "นาที", brk: "พัก", partial: "บางส่วน", must: "ต้องดู", leave: "ออกจาก", toCatch: "เพื่อไปทัน", meet: "จุดนัดพบ", friends: "เพื่อนอยู่ที่ไหน", splits: "จุดแยกและรวมกลุ่ม", walkT: "เวลาเดิน (นาที)", safety: "ความปลอดภัย", lostT: "ถ้าพลัดหลง", poi: "ปฐมพยาบาล น้ำ และล็อกเกอร์", phones: "เบอร์เพื่อน", gen: "สร้างเมื่อ", footer: "เวลาอาจเปลี่ยน โปรดดูจอที่เวที", alone: "คนเดียว", est: "ค่าประมาณ", none: "ยังไม่ได้ตั้ง", version: "v", votes: "โหวต", or: "หรือ", map: "แผนที่งาน", mapNote: "ซูมเข้าดูได้ แผนที่ทางการยังไม่มี Neon Garden (คาดว่าอยู่แถว Pixel Forest)" },
 };
 
 const abbr = (name: string) => { const w = name.split(/\s+/); return (w.length === 1 ? name.slice(0, 2) : w.map((x) => x[0]).join("")).toUpperCase().slice(0, 3); };
@@ -86,7 +87,8 @@ export async function renderPlanPdf(inp: PdfInput): Promise<Buffer> {
                   <Text style={{ fontSize: 14, fontWeight: 700, maxWidth: 220 }}>{s?.artist}</Text>
                   <Text style={{ fontSize: 14, fontWeight: 700 }}>{hhmm(i.arrive!)}–{hhmm(i.leave!)}</Text>
                 </View>
-                <Text style={st.muted}>{stageName.get(i.stage_id!)}{partial ? ` · ${tx.partial}` : ""}</Text>
+                <Text style={st.muted}>{stageName.get(i.stage_id!)}{d.votes ? ` · ${d.votes[i.set_id!] ?? 0} ${tx.votes}` : ""}{partial ? ` · ${tx.partial}` : ""}</Text>
+                {(d.alts?.[i.set_id!] ?? []).map((a) => { const as = inp.sets[a.set_id]; return as ? <Text key={a.set_id} style={{ fontSize: 10, color: dark ? "#c9a5ff" : C.purple, fontWeight: 700, marginTop: 2 }}>{tx.or}: {as.artist} · {stageName.get(as.stage_id)} {hhmm(as.start_at)}–{hhmm(as.end_at)} ({a.votes} {tx.votes})</Text> : null; })}
                 {ms.length > 0 && <Text style={{ color: C.gold, fontSize: 10, fontWeight: 700 }}>{tx.must}: {ms.join(", ")}</Text>}
                 {le && <Text style={{ color: C.red, fontSize: 11, fontWeight: 700 }}>! {tx.leave} {s?.artist} {hhmm(le.at!)} {tx.toCatch} {inp.sets[le.forSetId ?? ""]?.artist ?? stageName.get(le.to)}</Text>}
               </View>

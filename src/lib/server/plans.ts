@@ -246,11 +246,12 @@ export async function recomputeDay(circleId: string, day: Day, opts: { now?: Dat
   const memberIds = members.map((m) => m.id);
   const allPrefs = memberIds.length ? (must(await db().from("prefs").select("member_id,set_id,day,level").in("member_id", memberIds)) as PrefRow[]) : [];
   const prefs = allPrefs.filter((p) => p.day === day);
-  const clusters = await buildClusters(circleId, allSets, allPrefs);
+  const needClusters = (PLAN_KINDS as readonly string[]).some((k) => k.startsWith("cluster"));
+  const clusters: Clusters = needClusters ? await buildClusters(circleId, allSets, allPrefs) : { of: new Map(), labels: [], hash: "single", clean: true };
 
   const results = await Promise.all(PLAN_KINDS.map(async (kind) => {
     const p = buildProblem(kind, sets, prefs, members, walk, clusters);
-    const label = kind === "combined" ? { en: "Combined", th: "รวมทุกคน" } : clusters.labels[kind === "cluster_a" ? 0 : 1];
+    const label = kind === "combined" ? { en: "Group plan", th: "แผนของแก๊ง" } : clusters.labels[(kind as string) === "cluster_a" ? 0 : 1];
     const inputHash = sha({ kind, s: p.sets.map((s) => [s.id, s.stageId, s.start, s.end, s.interest, s.mustSeeBy]), walk }) + "|" + clusters.hash;
     const prevRow = (await db().from("plan_versions").select("*").eq("circle_id", circleId).eq("day", day).eq("kind", kind).is("owner_member_id", null).order("version", { ascending: false }).limit(1).maybeSingle()).data;
     if (prevRow && prevRow.input_hash === inputHash && prevRow.label_en === label.en && (prevRow.explanation_en?.length ?? 0) <= 200 && !opts.force) return { kind, changed: false, source: "cache", version: prevRow.version };
