@@ -28,6 +28,7 @@ export default function Settings() {
         <button className="btn btn-primary w-full" onClick={save}>{t("save")}</button>
         {msg && <p className="text-sm text-yellow">{msg}</p>}
       </section>
+      <button className="btn btn-ghost w-full mt-4" onClick={() => { localStorage.removeItem("edc_token"); localStorage.setItem("edc_invite", data.circle.invite_code); location.href = `/${l}/join/${data.circle.invite_code}`; }}>{t("switchProfile")}</button>
     </Shell>
   );
 }

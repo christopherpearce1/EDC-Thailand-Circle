@@ -8,7 +8,15 @@ export default function Home() {
   const l = useLocale(); const t = useT(); const router = useRouter();
   const [name, setName] = useState(""); const [nick, setNick] = useState(""); const [pin, setPin] = useState("");
   const [err, setErr] = useState(""); const [busy, setBusy] = useState(false);
-  useEffect(() => { if (getToken()) router.replace(`/${l}/lineup`); }, [l, router]);
+  const [checking, setChecking] = useState(true);
+  useEffect(() => {
+    if (getToken()) { router.replace(`/${l}/lineup`); return; }
+    // Not signed in on this device: go straight to the group's profile picker.
+    const saved = localStorage.getItem("edc_invite");
+    if (saved) { router.replace(`/${l}/join/${saved}`); return; }
+    api<{ code: string | null }>("/api/profiles").then((r) => { if (r.code) router.replace(`/${l}/join/${r.code}`); else setChecking(false); }).catch(() => setChecking(false));
+  }, [l, router]);
+  if (checking) return <div className="mx-auto max-w-md px-5 pt-24 text-center text-muted">…</div>;
   async function create(e: React.FormEvent) {
     e.preventDefault(); setBusy(true); setErr("");
     try {

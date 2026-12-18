@@ -1,9 +1,11 @@
 import "server-only";
-import { createHash, randomBytes } from "crypto";
+import { createHash, createHmac, randomBytes } from "crypto";
 import { db } from "./db";
 
 export const hash = (s: string) => createHash("sha256").update(s).digest("hex");
 export const newToken = () => randomBytes(24).toString("base64url");
+/** One stable token per profile, so the same profile can be picked on several devices without logging the others out. */
+export const memberToken = (memberId: string) => createHmac("sha256", `edc-profile:${process.env.SUPABASE_SERVICE_ROLE_KEY ?? process.env.SUPABASE_SECRET_KEY ?? process.env.SUPABASE_SERVICE_KEY ?? ""}`).update(memberId).digest("base64url").slice(0, 32);
 export const newInviteCode = () => randomBytes(5).toString("base64url").replace(/[-_]/g, "x").toLowerCase();
 
 export interface Member {
