@@ -86,7 +86,7 @@ export default function Swipe() {
               <div className="flex flex-wrap gap-1 my-2">{(a?.genre_tags ?? []).map((g) => <span key={g} className="chip">{g}</span>)}{a?.energy ? <span className="chip">⚡{a.energy}/5</span> : null}
                 {mine.get(card.id) && <span className="chip !text-heart"><Icon name={mine.get(card.id) === "must_see" ? "starFill" : "heartFill"} size={14} /></span>}</div>
               {(a?.confidence ?? 0) >= 0.4 && <p className="text-sm">{l === "th" ? a?.vibe_blurb_th : a?.vibe_blurb_en}</p>}
-              <p className="text-xs text-muted mt-2 truncate">{audio.playing === card.artist ? (audio.loading === card.artist ? "…" : audio.track ? `♪ ${audio.track}` : t("noPreview")) : t("tapToPlay")}</p>
+              <p className="text-xs text-muted mt-2 truncate">{audio.playing === card.artist ? (audio.loading === card.artist ? "…" : audio.track ? (audio.similar ? `${t("soundsLike")} ${audio.similar} ♪ ${audio.track}` : `♪ ${audio.track}`) : t("noPreview")) : t("tapToPlay")}</p>
             </div>
           </div>
           <div className="h-20" />
