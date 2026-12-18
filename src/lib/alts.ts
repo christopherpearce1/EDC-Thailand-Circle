@@ -11,22 +11,27 @@ export function votesBySet(prefs: { set_id: string; member_id: string }[]): Reco
   return Object.fromEntries([...by].map(([k, v]) => [k, v.size]));
 }
 
-/** Close = within max(1, 25% of the winner's votes), and at least 1 vote. At most 2 per slot. */
+/** Close = within max(1, 25% of the winner's votes), and at least 1 vote. One per slot. */
 export function closeAlternatives(items: Item[], sets: SetLite[], votes: Record<string, number>): Record<string, Alt[]> {
   const inPlan = new Set(items.filter((i) => i.type === "set").map((i) => i.set_id!));
-  const out: Record<string, Alt[]> = {};
+  // Each contender is shown once, next to the plan slot it overlaps most.
+  const best = new Map<string, { slot: string; overlap: number; votes: number }>();
   for (const i of items) {
     if (i.type !== "set" || !i.set_id) continue;
     const a = Date.parse(i.arrive!), b = Date.parse(i.leave!);
     const mine = votes[i.set_id] ?? 0;
     const margin = Math.max(1, Math.floor(mine * 0.25));
-    const alts = sets
-      .filter((s) => !inPlan.has(s.id) && (votes[s.id] ?? 0) >= 1 && (votes[s.id] ?? 0) >= mine - margin)
-      .filter((s) => Math.min(b, Date.parse(s.end_at)) - Math.max(a, Date.parse(s.start_at)) >= 20 * 60_000)
-      .map((s) => ({ set_id: s.id, votes: votes[s.id] ?? 0 }))
-      .sort((x, y) => y.votes - x.votes)
-      .slice(0, 2);
-    if (alts.length) out[i.set_id] = alts;
+    for (const s of sets) {
+      const v = votes[s.id] ?? 0;
+      if (inPlan.has(s.id) || v < 1 || v < mine - margin) continue;
+      const overlap = Math.min(b, Date.parse(s.end_at)) - Math.max(a, Date.parse(s.start_at));
+      if (overlap < 20 * 60_000) continue;
+      const cur = best.get(s.id);
+      if (!cur || overlap > cur.overlap) best.set(s.id, { slot: i.set_id, overlap, votes: v });
+    }
   }
+  const out: Record<string, Alt[]> = {};
+  for (const [id, x] of best) (out[x.slot] ??= []).push({ set_id: id, votes: x.votes });
+  for (const k of Object.keys(out)) out[k] = out[k].sort((x, y) => y.votes - x.votes).slice(0, 1); // the strongest contender per slot
   return out;
 }
